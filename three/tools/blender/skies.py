@@ -483,10 +483,17 @@ def main():
         x = np.empty(W * W // 2 * 4, np.float32)
         img.pixels.foreach_get(x)
         x = x.reshape(W // 2, W, 4)[::-1, :, :3]
+        x = grade(id, x)
         g = np.sqrt(np.clip(x / RANGE, 0, 1)) * 255
         g += np.random.RandomState(1).uniform(-.6, .6, g.shape[:2])[..., None]
         Image.fromarray(np.clip(np.round(g), 0, 255).astype(np.uint8)).save(OUT + id + ".webp", quality=84, method=5)
         print(id, os.path.getsize(OUT + id + ".webp") // 1024, "KB", "mean", x.mean((0, 1)).round(2), "max", x.max().round(1), flush=True)
+
+
+def grade(id, x):
+    """A last correction of colour and of the brightest spots."""
+    k, top = {"plaza": ((.72, 1.12, 1.9), 16), "cathedral": ((1, 1, 1), 5), "neon": ((.9, 1, 1), 2.6)}.get(id, ((1, 1, 1), 16))
+    return np.minimum(x * np.array(k, np.float32), top)
 
 
 if __name__ == "__main__":

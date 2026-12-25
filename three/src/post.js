@@ -37,7 +37,8 @@ export class Post {
     this.composer?.dispose();
     const rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: q.msaa });
     this.composer = new EffectComposer(this.renderer, rt);
-    this.composer.addPass(new RenderPass(this.scene, this.camera));
+    this.composer.addPass(this.main = new RenderPass(this.scene, this.camera));
+    if (this.view) this.addView(...this.view);
     this.bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), .22, .6, 1);
     this.bloom.enabled = q.bloom;
     this.composer.addPass(this.bloom);
@@ -51,6 +52,17 @@ export class Post {
     this.uniforms.uPx.value.set(1 / (w * ratio), 1 / (h * ratio));
     this.uniforms.uSharp.value = q.sharp;
   }
+
+  /** The player's hands: a second scene drawn over the first with its own lens, never inside a wall. */
+  addView(scene, camera) {
+    this.view = [scene, camera];
+    const p = this.hands = new RenderPass(scene, camera);
+    p.clear = false; p.clearDepth = true;
+    this.composer.insertPass(p, 1);
+  }
+
+  /** Draws another scene in place of the arena (without the hands), or goes back with no arguments. */
+  use(scene = this.scene, camera = this.camera) { const p = this.main; p.scene = scene; p.camera = camera; if (this.hands) this.hands.enabled = scene === this.scene; }
 
   mood(look) { this.uniforms.uExp.value = look.exposure; this.uniforms.uSat.value = look.sat; this.bloom.strength = look.bloom; }
   render() { this.composer.render(); }

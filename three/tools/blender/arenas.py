@@ -491,9 +491,12 @@ def plaza(m):
         m.lathe(t["c"], [(0, 0), (.32, 0), (.32, .12), (.2, .2), (.13, .5), (.07, .62), (.06, 2.6), (.12, 2.68), (.06, 2.76), (.05, 3.0), (0, 3.0)], "iron", 10)
         m.lathe((x, 3.0, z), [(.05, 0), (.2, .06), (.3, .5), (.33, .52)], "iron", 6); m.lathe((x, 3.0, z), [(0, .1), (.17, .1), (.26, .48), (0, .48)], "lamp", 6)
         m.lathe((x, 3.5, z), [(.36, 0), (.3, .08), (.06, .3), (.05, .42), (0, .5)], "iron", 6)
-        m.lamp((x, 3.1, z), t["col"], 170, .2)
-    lamps(m, .6)
-    return dict(sun=dict(power=2.6, col="#ffb08a"), sky=1.5)
+        m.lamp((x, 3.1, z), t["col"], 420, .2)
+    lamps(m, 1.4)
+    for x in (-19, 19):
+        for z in (-19, 19):
+            m.lamp((x, 19, z), "#8c9cff", 1500, 4)
+    return dict(sun=dict(power=2.6, col="#ffb08a"), sky=2.2)
 
 
 # --- Thraben Cathedral ----------------------------------------------------------------------------------
@@ -589,9 +592,12 @@ def cathedral(m):
         m.tube([(-8.1, -3.9, z), (-7.6, -2.0, z), (-5.8, -1.25, z)], .2, "dstone", 6); m.tube([(8.1, -3.9, z), (7.6, -2.0, z), (5.8, -1.25, z)], .2, "dstone", 6)
     for t in m.d["torches"]:
         brazier(m, t["c"], t["col"], "iron", "flame", 100)
-    m.lamp((0, -2, 24), "#ffa858", 60); m.lamp((0, -2.2, 37), "#ffa858", 60)
-    lamps(m, 1.2)
-    return dict(sun=dict(power=1.3, col="#9fb6ff"), sky=3.2)
+    for z in (14, 20, 26, 32, 38):
+        m.lamp((0, -1.9, z), "#ffa858", 190, .5)
+    for z in (-34, -12, 10, 30):
+        m.lamp((0, 13, z), "#8fa6ff", 650, 3)
+    lamps(m, 2.2)
+    return dict(sun=dict(power=1.3, col="#9fb6ff"), sky=4.5)
 
 
 # --- Skyclash Ruins -------------------------------------------------------------------------------------
@@ -723,7 +729,10 @@ def furnace(m):
         if not m.inside([[x, .3, z]])[0]:
             m.lathe((x, .0, z), [(0, .02), (r.uniform(.4, 1.1), .016), (1.15, .0)], "oil", 14, squash=(1, r.uniform(.6, 1)))
     lamps(m, 1.2)
-    return dict(sun=dict(power=2, col="#e6d8a4"), sky=1.6)
+    for x in (-22, 0, 22):
+        for z in (-22, 22):
+            m.lamp((x, 13, z), "#ffd9a0", 900, 3)
+    return dict(sun=dict(power=2, col="#e6d8a4"), sky=3.4)
 
 
 # --- Nyx Spires --------------------------------------------------------------------------------------------
@@ -738,9 +747,9 @@ def nyx(m):
         team = ("red", "blue")[h]
         with q:
             for (x, z, s) in ((0, -40, 9), (3, -14, 8), (-4, -56, 7), (4, -28, 7.5), (19, -30, 3.2)):
-                m.rock((x, -3.4 if x != 19 else -.6, z), s, "rock", .5, 3, (1 if x != 19 else .85, .62, 1.15 if x != 19 else .85))
+                m.rock((x, -.9 - s * .72 if x != 19 else -1.0 - s * .72, z), s, "rock", .5, 3, (1 if x != 19 else .85, .62, 1.15 if x != 19 else .85))
             for k in range(12):
-                m.rock((r.uniform(-9, 9), -5.5 - r.random() * 3, r.uniform(-60, -4)), r.uniform(1.5, 3.4), "rock", .5, 2, (1, r.uniform(1, 2), 1))
+                m.rock((r.uniform(-9, 9), -8.5 - r.random() * 3, r.uniform(-60, -4)), r.uniform(1.5, 3.4), "rock", .5, 2, (1, r.uniform(1, 2), 1))
             for s in S2:                                  # lines of light down both edges
                 m.beam((s * 11.75, .02, -61.8), (s * 11.75, .02, 0), .1, .05, "star"); m.beam((s * 11.45, .015, -61.8), (s * 11.45, .015, 0), .3, .04, "gold")
                 for t in S2:                              # corner pillars of the tower
@@ -777,7 +786,9 @@ def nyx(m):
                 m.box((r.choice(S2) * r.uniform(14, 19), r.uniform(-4, 6), r.uniform(-60, -4)), (r.uniform(.5, 1.6), r.uniform(.4, 1), r.uniform(.5, 1.6)), "marble", .06, (r.uniform(0, 90), r.uniform(0, 90), 0))
             m.lamp((0, 8, -52), "#ffd890", 200, .8); m.lamp((0, 9, -43), "#ffd890", 160, .6)
     lamps(m, 1.0)
-    return dict(sun=dict(power=2, col="#c4c4ff"), sky=2.6, probe=(2.4, 2.0), bounds=((-26, -2, -66), (26, 18, 66)))
+    for z in range(-50, 51, 20):
+        m.lamp((0, 15, z), "#b8b4ff", 900, 3)
+    return dict(sun=dict(power=2, col="#c4c4ff"), sky=3.6, probe=(2.4, 2.0), bounds=((-26, -2, -66), (26, 18, 66)))
 
 
 # --- Benalish Keeps ----------------------------------------------------------------------------------------
@@ -876,7 +887,7 @@ def temples(m):
             for s in S2:
                 m.tube([(s * 2.9, 9.35, -43.4)] + [(s * (2.9 + .12 * math.sin(i * 1.3)), 9.3 - 9 * i / 13 + .1, -43 + 13 * i / 13) for i in range(14)], [.3] + [.32] * 14, "stone", 9)
                 with m.at((s * 2.95, .55, -29.4), (0, 0, 0)):
-                    m.loft([((0, -.5, 0), .5, .8), ((0, 0, .1), .55, .95), ((0, .45, .1), .42, .8), ((0, .62, 0), .15, .4)], "stone", 10, 2.6); m.box((0, -.12, .85), (.7, .1, .7), "red" if h == 0 else "blue", .03)
+                    m.loft([((0, -.5, 0), .5, .8), ((0, 0, .1), .55, .95), ((0, .45, .1), .42, .8), ((0, .62, 0), .15, .4)], "stone", 10, 2.6); m.box((0, -.12, .85), (.74, .07, .72), "gold", .02)
                     for t in S2:
                         m.ball((t * .42, .22, .6), .12, "jade", 8, 6); m.tube([(t * .3, .5, -.2), (t * .6, .95, -.6), (t * .5, 1.5, -1.0)], [.16, .12, .02], "gold", 6)
                         m.tube([(t * .22, -.1, .95), (t * .22, -.4, 1.05)], [.06, .01], "gold", 5)
@@ -952,7 +963,7 @@ def temples(m):
 
 def neon(m):
     m.mat("steel", tint="#6c7280", metal=1, rough=.35); m.mat("dark", tint="#22222c", metal=.6, rough=.35); m.mat("conc", tint="#8a8a92"); m.mat("lacq", tint="#8c1f22", rough=.22); m.mat("tile", "slate", "#5a6488"); m.mat("wood", "planks", "#80604a"); m.mat("black", tint="#101016", rough=.15)
-    m.mat("pink", "glow", "#ff2f9a", glow=9); m.mat("cyan", "glow", "#22d8ff", glow=8); m.mat("paper", "glow", "#ffbe70", glow=4.5); m.mat("violet", "glow", "#8a4cff", glow=8); m.mat("white", "glow", "#e8f4ff", glow=5); m.mat("scr", "glow", "#1c3a66", glow=2.2)
+    m.mat("pink", "glow", "#ff2f9a", glow=5); m.mat("cyan", "glow", "#22d8ff", glow=4.5); m.mat("paper", "glow", "#ffbe70", glow=1.5); m.mat("violet", "glow", "#8a4cff", glow=5); m.mat("white", "glow", "#e8f4ff", glow=3); m.mat("scr", "glow", "#1c3a66", glow=1.6)
     m.mat("red", "glow", "#ff3a28", glow=7); m.mat("blue", "glow", "#2f74ff", glow=9); m.mat("leaves", "leaf", "#ffb0d8"); m.mat("bark", tint="#3f3238", rough=.9)
     structure(m, {(1, None): "asphalt", (3, "#737380"): "concrete", (3, None): "steelplate", (7, None): "concrete"}, bevel=.04)
     walls(m, ("dark", plinth(.6, .16)), None, None, minh=8)

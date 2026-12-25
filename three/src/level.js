@@ -14,6 +14,7 @@ export class Level {
     this.items = d.items.map(i => ({ kind: i.kind, pos: V(i.pos) }));
     this.spawns = d.spawns.map(s => ({ pos: V(s.pos), yaw: s.yaw, team: s.team }));
     this.flags = d.flags.map(V);
+    this.portals = d.portals || [];
     this.hazards = d.hazards.map(([a, b]) => ({ lo: V(a), hi: V(b) }));
     this.solids = [];
     for (const b of d.boxes) this.addBox(b.c, b.s, b.b);

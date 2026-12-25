@@ -1,0 +1,266 @@
+{
+ "pad": {
+  "len": 0.9
+ },
+ "blade": {
+  "len": 0.4
+ },
+ "blade_hit": {
+  "len": 0.5
+ },
+ "repeater": {
+  "len": 0.12
+ },
+ "thunder": {
+  "len": 1.114
+ },
+ "pulse": {
+  "len": 0.16
+ },
+ "fireball": {
+  "len": 0.704
+ },
+ "disintegrate": {
+  "len": 1.625
+ },
+ "overload": {
+  "len": 0.3
+ },
+ "boom": {
+  "len": 1.955
+ },
+ "pop": {
+  "len": 0.28
+ },
+ "ricochet": {
+  "len": 0.22
+ },
+ "empty": {
+  "len": 0.14
+ },
+ "switch": {
+  "len": 0.269
+ },
+ "hit": {
+  "len": 0.1
+ },
+ "frag": {
+  "len": 0.6
+ },
+ "land": {
+  "len": 0.273
+ },
+ "teleport": {
+  "len": 1.083
+ },
+ "respawn": {
+  "len": 1.391
+ },
+ "burn": {
+  "len": 1.667
+ },
+ "weapon": {
+  "len": 0.35
+ },
+ "health": {
+  "len": 0.562
+ },
+ "armor": {
+  "len": 0.6
+ },
+ "power": {
+  "len": 1.389
+ },
+ "item_back": {
+  "len": 0.643
+ },
+ "jump_m1": {
+  "len": 0.273
+ },
+ "jump_m2": {
+  "len": 0.263
+ },
+ "jump_f1": {
+  "len": 0.347
+ },
+ "jump_f2": {
+  "len": 0.368
+ },
+ "jump_k1": {
+  "len": 0.5
+ },
+ "jump_k2": {
+  "len": 0.455
+ },
+ "pain_m1": {
+  "len": 0.315
+ },
+ "pain_m2": {
+  "len": 0.345
+ },
+ "pain_f1": {
+  "len": 0.343
+ },
+ "pain_f2": {
+  "len": 0.402
+ },
+ "pain_k1": {
+  "len": 0.5
+ },
+ "pain_k2": {
+  "len": 0.625
+ },
+ "death_m1": {
+  "len": 1.134
+ },
+ "death_m2": {
+  "len": 1.1
+ },
+ "death_f1": {
+  "len": 1.474
+ },
+ "death_f2": {
+  "len": 1.184
+ },
+ "death_k1": {
+  "len": 2.544
+ },
+ "death_k2": {
+  "len": 1.818
+ },
+ "fall_m1": {
+  "len": 2.0
+ },
+ "fall_m2": {
+  "len": 1.071
+ },
+ "fall_f1": {
+  "len": 1.611
+ },
+ "fall_f2": {
+  "len": 1.375
+ },
+ "fall_k1": {
+  "len": 2.867
+ },
+ "fall_k2": {
+  "len": 3.231
+ },
+ "step_stone1": {
+  "len": 0.2
+ },
+ "step_metal1": {
+  "len": 0.29
+ },
+ "step_sand1": {
+  "len": 0.2
+ },
+ "step_stone2": {
+  "len": 0.2
+ },
+ "step_metal2": {
+  "len": 0.29
+ },
+ "step_sand2": {
+  "len": 0.2
+ },
+ "step_stone3": {
+  "len": 0.2
+ },
+ "step_metal3": {
+  "len": 0.29
+ },
+ "step_sand3": {
+  "len": 0.2
+ },
+ "ann_headshot": {
+  "len": 1.1
+ },
+ "ann_objective": {
+  "len": 1.25
+ },
+ "ann_ten": {
+  "len": 2.0
+ },
+ "ann_monster": {
+  "len": 3.6
+ },
+ "flag_taken": {
+  "len": 1.267
+ },
+ "flag_alarm": {
+  "len": 2.02
+ },
+ "flag_return": {
+  "len": 1.636
+ },
+ "flag_drop": {
+  "len": 1.111
+ },
+ "flag_capture": {
+  "len": 4.8
+ },
+ "win": {
+  "len": 8.6
+ },
+ "lose": {
+  "len": 7.275
+ },
+ "start": {
+  "len": 1.88
+ },
+ "tick": {
+  "len": 0.2
+ },
+ "click": {
+  "len": 0.1
+ },
+ "hover": {
+  "len": 0.08
+ },
+ "go": {
+  "len": 0.5
+ },
+ "lash": {
+  "loop": 2.6
+ },
+ "fireball_fly": {
+  "loop": 1.8
+ },
+ "amb_foundry": {
+  "loop": 24.0
+ },
+ "amb_plaza": {
+  "loop": 29.0
+ },
+ "amb_cathedral": {
+  "loop": 20.0
+ },
+ "amb_skyruins": {
+  "loop": 6.19998
+ },
+ "amb_furnace": {
+  "loop": 22.0
+ },
+ "amb_nyx": {
+  "loop": 14.0
+ },
+ "amb_keeps": {
+  "loop": 24.0
+ },
+ "amb_temples": {
+  "loop": 25.0
+ },
+ "amb_neon": {
+  "loop": 25.0
+ },
+ "amb_necropolis": {
+  "loop": 9.07776
+ },
+ "music_battle": {
+  "loop": 34.28571
+ },
+ "music_title": {
+  "loop": 33.33333
+ }
+}
