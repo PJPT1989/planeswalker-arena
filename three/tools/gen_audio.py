@@ -216,14 +216,15 @@ def fit(*xs):
 
 
 def battle():
-    bpm, beats = 112, 64; bars = range(0, beats, 4)
+    bpm, beats = 112, 192; bars = range(0, beats, 4)
     kick = mix((part('boom', .25, .9, 1.3, .001, .4, hi=220), 0, 1), (hit('punches', 2.2, .15, k=.7, hi=700), 0, .5)); low = part('boom2', .25, 1.5, 1.15, .001, .8, hi=300); snare = mix((hit('punches', .2, .22, k=1.1), 0, .8), (hit('metalhit', .09, .3, k=1.6, lo=900), 0, .25))
     hat, tick = hit('tap', .13, .06, k=1.8, lo=3000), hit('latch', 0, .06, k=1.6, lo=1500); clang = hit('pipe', .03, .35, k=.75); swell = part('horn_low', .15, 4.2, 1, .8, 2.0, hi=900)
-    k = [b + o for b in bars for o in (0, .75, 2.5)] + [b + 3.5 for b in bars if b % 16 == 12]
-    s = [b + 1 for b in bars] + [b + 3 for b in bars] + [b + 3.75 for b in bars if b % 8 == 4]
-    drums = seq(bpm, beats, [(kick, k, .62, 0), (low, [b for b in bars if b % 16 == 0], .7, 0), (snare, [x for x in s if x >= 16], .32, .1), (hat, [i / 2 for i in range(32, beats * 2)], .1, -.35), (tick, [i / 4 for i in range(beats * 4) if i % 4 in (2, 3)], .12, .4), (clang, [b + 2.25 for b in bars if b % 8 == 4], .14, -.5), (swell, [0, 32], .4, 0)])
+    part_of = lambda b: int(b) // 64           # three parts of 64 beats: building up, half time, everything
+    k = [b + o for b in bars for o in ((0, .75, 2.5), (0, 2.75), (0, .75, 1.5, 2.5))[part_of(b)]] + [b + 3.5 for b in bars if b % 16 == 12]
+    s = [b + 1 for b in bars if part_of(b) != 1] + [b + 3 for b in bars if part_of(b) != 1] + [b + 2 for b in bars if part_of(b) == 1] + [b + 3.75 for b in bars if b % 8 == 4] + [b + 3.25 for b in bars if b >= 128 and b % 16 == 12]
+    drums = seq(bpm, beats, [(kick, k, .62, 0), (low, [b for b in bars if b % 16 == 0], .7, 0), (snare, [x for x in s if x >= 16], .32, .1), (hat, [i / 2 for i in range(32, beats * 2) if part_of(i / 2) != 1 or i % 2], .1, -.35), (tick, [i / 4 for i in range(beats * 4) if i % 4 in (2, 3)], .12, .4), (clang, [b + 2.25 for b in bars if b % 8 == 4 or part_of(b) == 1], .14, -.5), (swell, [0, 32, 64, 80, 96, 112, 128, 160], .4, 0)])
     n = beats * 60 / bpm
-    return fit(drums, bed('reactor', 4, n, lo=45, hi=1500) * .55)
+    return fit(drums, np.tile(bed('reactor', 4, n / 3, lo=45, hi=1500), (4, 1)) * .55)
 
 
 def title():
@@ -277,7 +278,6 @@ if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
     j = HERE / 'src/sounds.json'
     meta = json.loads(j.read_text()) if j.exists() else {}
-    meta['pad'] = PAD
     for n, (db, f) in S.items():
         if only and n not in only: continue
         x = level(f(), db)

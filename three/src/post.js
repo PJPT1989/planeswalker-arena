@@ -20,7 +20,7 @@ const Final = {
       vec3 col = tone(vUv);
       if (uSharp > 0.) col = clamp(col + (col * 4. - tone(vUv + vec2(uPx.x, 0.)) - tone(vUv - vec2(uPx.x, 0.)) - tone(vUv + vec2(0., uPx.y)) - tone(vUv - vec2(0., uPx.y))) * uSharp * .25, 0., 1.);
       float l = dot(col, vec3(.2126, .7152, .0722)), e = length(q);
-      col = mix(vec3(l), col, uSat * (1. - uDead * .8));
+      col = mix(vec3(l), col, uSat * (1. - uDead * .6));
       col *= 1. - .15 * pow(e / 1.02, 2.8);
       col = mix(col, uTint.rgb * (l + .15), uTint.a * smoothstep(.35, 1.05, e));
       col = mix(col, vec3(.45, .015, .01) * (.35 + l), clamp(uHurt, 0., 1.) * smoothstep(.25, 1., e));

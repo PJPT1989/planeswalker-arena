@@ -182,7 +182,7 @@ export async function buildArena(id, renderer, onStep = () => {}) {
   Object.assign(sun.shadow.camera, { left: -size, right: size, top: size, bottom: -size, near: 10, far: 260 });
   sun.shadow.bias = -.0004; sun.shadow.normalBias = .05; sun.shadow.radius = 2.2;
   root.add(sun, sun.target);
-  shared.uFogCol.value.set(look.fogCol).multiplyScalar(look.fogPower ?? 1); shared.uFogK.value = look.fog; shared.uSpec.value = look.spec ?? 1; shared.uLit.value = look.lit ?? 1;
+  shared.uFogCol.value.set(look.fogCol).multiplyScalar(look.fogPower ?? 1); shared.uFogK.value = look.fog; shared.uSpec.value = look.spec ?? 1; shared.uLit.value = look.lit ?? 1; shared.uLift.value = new THREE.Color(look.lift || '#000');
   return { id, root, sky, sun, look, head, points: head.points };
 }
 

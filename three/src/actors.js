@@ -69,7 +69,7 @@ export function actorMaterial({ view = false } = {}) {
         else if (flag == 6.) base = vCol.rgb;
         base *= mix(vec3(.45, .4, .42), vec3(1.), ao); glow *= mix(.7, 1., ao);
         #ifdef VIEW
-          { float nv = abs(normalize(vNormal).z); glow = pow(max(glow, vec3(0.)) / 3.2, vec3(1.7)) * (.35 + 1.5 * pow(1. - nv, 1.5) + .55 * pow(nv, 8.)) * (1. + uHeat * 1.5); }
+          { float nv = abs(normalize(vNormal).z); glow = pow(max(glow, vec3(0.)) / 3.2, vec3(1.7)) * (.35 + 1.5 * pow(1. - nv, 1.5) + .55 * pow(nv, 8.)) * (1. + uHeat * .5); }
         #endif
         diffuseColor.rgb = mix(base, uFlash.rgb, uFlash.a * .6); glow += uFlash.rgb * uFlash.a * .5 + edge * edge * vec3(3.2, 1.6, .5);`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp(vMat.x + (flag == 5. || flag == 6. ? 0. : dn.z - .5), .06, 1.);')

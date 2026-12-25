@@ -13,7 +13,7 @@ let bad = 0;
 p.on('console', m => { if (['error', 'warning'].includes(m.type()) && !/GPU stall|swiftshader|AudioContext/i.test(m.text())) { bad++; console.log(m.text().slice(0, 900)); } }); p.on('pageerror', e => { bad++; console.log('PAGE', e.stack); });
 await p.goto(s.url + '?test=1&quality=medium'); await p.waitForFunction('window.game?.booted', null, { timeout: 60000 });
 // the page's own loop is stopped: time moves only when a test says so
-await p.evaluate(() => { game.renderer.setAnimationLoop(null); game.size?.(); window.now = performance.now(); window.go = (sec, dt = 1 / 30) => { game.noDraw = true; for (let t = 0; t < sec; t += dt) { now += dt * 1000; game.last = now - dt * 1000; game.tick(now); } game.noDraw = false; now += 16; game.last = now - 16; game.tick(now); }; });
+await p.evaluate(() => { game.renderer.setAnimationLoop(null); game.size?.(); window.now = performance.now(); window.go = (sec, dt = 1 / 30) => { game.noDraw = true; for (let t = 0; t < sec; t += dt) { now += dt * 1000; game.last = now - dt * 1000; game.tick(now); } game.noDraw = false; now += 16; game.last = now - 16; if (!window.lazy) game.tick(now); }; });
 const shot = async name => { const u = await p.evaluate(() => { game.renderer.getContext().finish(); return 1; }); writeFileSync(`${out}/${name}.jpg`, await p.screenshot({ type: 'jpeg', quality: 88 })); return u; };
 const begin = cfg => p.evaluate(async c => { const { lineup } = game; await game.begin(c); }, cfg);
 const people = (walker, n, mode, D) => { const o = [{ name: 'Petr', walker, peer: 1, bot: 3, team: -1 }]; for (const w of D.WALKER_ORDER) if (w !== walker && o.length < n) o.push({ name: D.WALKERS[w].name, walker: w, peer: 1, bot: 2 }); o[0].bot = -1; o.forEach((f, i) => { f.team = D.MODES[mode].teams ? i % 2 : -1; }); return o; };
@@ -23,13 +23,13 @@ for (const job of jobs) {
   if (what === 'match') {
     const t0 = Date.now(); await begin({ map, mode, limit: 50, minutes: 10, seed: 5, warmup: 0, me: 0, autopilot: true, fighters: people(walker, 10, mode, D) }); const load = Date.now() - t0;
     if (weapon) await p.evaluate(w => { const f = game.match.player; f.giveWeapon(w); f.weapons[w] = 200; f.switchTo(w); f.autoSwitch = () => {}; f.cycle = () => {}; }, weapon);
-    for (let i = 0; i < +shots; i++) { await p.evaluate(t => go(t), secs / shots); await shot(`${map}_${mode}_${weapon || walker}_${i}`); }
+    for (let i = 0; i < +shots; i++) { await p.evaluate(t => { const f = game.match.player; for (let k = 0; k < t; k += .2) { if (f.alive) f.health = Math.max(f.health, 90); window.lazy = k + .2 < t; go(.2); } }, secs / shots); await p.waitForTimeout(30); await shot(`${map}_${mode}_${weapon || walker}_${i}`); }
     console.log(job, `loaded in ${load} ms`, JSON.stringify(await p.evaluate(() => ({ calls: game.renderer.info.render.calls, tris: game.renderer.info.render.triangles, progs: game.renderer.info.programs.length, frags: game.match.fighters.map(f => f.score.frags).join(), broken: String(game.broken || '') }))));
   } else if (what === 'ui') {
     await begin({ map: 'foundry', mode: 'ffa', demo: true, me: -1, warmup: 0, limit: 999, minutes: 30, fighters: people('jace', 8, 'ffa', D).map(f => ({ ...f, bot: 2 })) }); await p.evaluate(() => { game.acts.title(); go(6); }); await shot('ui_title');
     for (const [n, f] of [['play', 'game.acts.play()'], ['options', 'game.acts.options()'], ['help', 'game.acts.help()'], ['multi', 'game.acts.multi()'], ['lobby', 'game.acts.host()']]) { await p.evaluate(f); await p.waitForTimeout(150); await shot('ui_' + n); }
     await p.evaluate('game.acts.leave("title")');
-    for (const w of ['chandra', 'karn']) { await p.evaluate(w => game.acts.walker(w, 'title'), w); await p.waitForTimeout(700); await p.evaluate(() => { for (let i = 0; i < 30; i++) { now += 33; game.last = now - 33; game.noDraw = false; if (i === 29) game.tick(now); else game.stage.t += .033; } }); await shot('ui_pick_' + w); }
+    for (const w of ['chandra', 'karn']) { await p.evaluate(w => game.acts.walker(w, 'title'), w); await p.waitForTimeout(700); await p.evaluate(() => { for (let i = 0; i < 30; i++) { now += 33; game.last = now - 33; game.noDraw = false; if (i === 29) game.tick(now); else { game.stage.t += .033; game.stage.body.update({ vel: game.zero, yaw: game.stage.turn + Math.PI * .86, pitch: 0, floor: true, weapon: game.stage.weapon, firing: false, dead: 0, t: game.stage.t }, .033); } } }); await shot('ui_pick_' + w); }
     await p.evaluate(() => game.acts.done('title'));
   } else if (what === 'assets') {
     mkdirSync(root + 'public/assets/ui', { recursive: true });

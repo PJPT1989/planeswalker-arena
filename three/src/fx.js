@@ -31,17 +31,19 @@ const premul = { transparent: true, depthWrite: false, blending: THREE.CustomBle
 export class Fx {
   constructor(scene, { lights = 2, count = 1600 } = {}) {
     this.root = new THREE.Group(); scene.add(this.root);
-    this.P = []; this.now = []; this.beams = []; this.count = count;
+    this.P = []; this.now = []; this.beams = []; this.count = count; this.gain = { value: 1 };
     const time = this.time = { value: 0 };
     this.sprites = instanced(4096, [['iPos', 3], ['iSize', 1], ['iCol', 4], ['iDir', 3], ['iKind', 1], ['iAge', 1], ['iSeed', 1]], new THREE.ShaderMaterial({
-      ...premul, uniforms: { uT: time },
-      vertexShader: `attribute vec3 iPos, iDir; attribute float iSize, iKind, iAge, iSeed; attribute vec4 iCol; varying vec2 vP; varying vec4 vC; varying float vK, vA, vS;
+      ...premul, uniforms: { uT: time, uG: this.gain },
+      vertexShader: `attribute vec3 iPos, iDir; attribute float iSize, iKind, iAge, iSeed; attribute vec4 iCol; varying vec2 vP; varying vec4 vC; varying float vK, vA, vS, vN;
         void main(){ vec4 v = viewMatrix * vec4(iPos, 1.); vP = position.xy; vC = iCol; vK = iKind; vA = iAge; vS = iSeed;
           vec3 d = mat3(viewMatrix) * iDir; float l = length(d.xy);
           if (iKind > .5 && iKind < 1.5 && l > 1e-4) { vec2 u = d.xy / l, w = vec2(-u.y, u.x); v.xyz += vec3(w * position.x * iSize, 0.) + d * (position.y * .5 - .5); v.xy += u * position.y * iSize; }
           else { float a = iSeed * 6.283 + (iKind > 1.5 && iKind < 3.5 ? iAge * (iSeed - .5) * 2.5 : 0.); if (iKind > 1.5 && iKind < 2.5) a = (iSeed - .5) * .8; mat2 r = mat2(cos(a), sin(a), -sin(a), cos(a)); v.xy += r * position.xy * iSize; }
-          gl_Position = projectionMatrix * v; }`,
-      fragmentShader: `varying vec2 vP; varying vec4 vC; varying float vK, vA, vS; uniform float uT;${HEAD}
+          vN = iKind > 2.5 && iKind < 3.5 ? 1. : smoothstep(.25, .5 + iSize * 1.3, -v.z); gl_Position = projectionMatrix * v;
+          // a glow or a puff stands in front of the wall it touches instead of being cut by it
+          if (iKind < .5 || iKind > 1.5) { vec4 q = projectionMatrix * vec4(v.xyz * (1. - clamp(iSize * .9 / max(-v.z, .01), 0., .6)), 1.); gl_Position.z = q.z / q.w * gl_Position.w; } }`,
+      fragmentShader: `varying vec2 vP; varying vec4 vC; varying float vK, vA, vS, vN; uniform float uT, uG;${HEAD}
         void main(){ float r = length(vP), a = 0., cover = 0.; vec3 c = vC.rgb; if (r > 1. && vK != 1.) discard;
           if (vK < .5) { a = pow(max(1. - r, 0.), 2.2); c += vec3(dot(c, vec3(.33))) * pow(max(1. - r * 2.2, 0.), 1.5); }
           else if (vK < 1.5) { a = pow(max(1. - abs(vP.x), 0.), 1.6) * smoothstep(-1., .7, vP.y) * smoothstep(1., .75, vP.y); c += vec3(dot(c, vec3(.33))) * pow(max(1. - abs(vP.x) * 2., 0.), 2.); }
@@ -50,17 +52,17 @@ export class Fx {
           else if (vK < 4.5) { a = smoothstep(.72, .9, r) * smoothstep(1., .93, r) + .12 * smoothstep(.3, .9, r) * (1. - r) * 8. * .5; }
           else if (vK < 5.5) { vec2 q = abs(vP); float s = max(1. - q.x * 9. - q.y, 0.) + max(1. - q.y * 9. - q.x, 0.); a = clamp(s + pow(max(1. - r * 1.6, 0.), 2.), 0., 1.); c += vec3(dot(c, vec3(.33))) * a; }
           else a = pow(max(1. - r, 0.), 1.5) * .9;
-          a *= vC.a; if (a < .003) discard; gl_FragColor = vec4(c * a, a * cover); }`,
+          a *= vC.a * vN; if (vK < 2.5 || vK > 3.5) c *= uG; if (vK > 1.5 && vK < 2.5) cover = .6; if (a < .003) discard; gl_FragColor = vec4(c * a, a * cover); }`,
     }), 20);
     this.ribbons = instanced(700, [['iA', 3], ['iW', 1], ['iB', 3], ['iK', 1], ['iCol', 4]], new THREE.ShaderMaterial({
-      ...premul, uniforms: { uT: time },
+      ...premul, uniforms: { uT: time, uG: this.gain },
       vertexShader: `attribute vec3 iA, iB; attribute float iW, iK; attribute vec4 iCol; varying vec2 vP; varying vec4 vC; varying float vK, vL;
         void main(){ vec3 d = iB - iA; float l = length(d), t = position.y * .5 + .5; vec3 p = mix(iA, iB, t), u = d / max(l, 1e-4), s = normalize(cross(u, cameraPosition - p)); p += s * position.x * iW + u * (t - .5) * iW * .5; vP = vec2(position.x, t); vC = iCol; vK = iK; vL = l;
           gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.); }`,
-      fragmentShader: `varying vec2 vP; varying vec4 vC; varying float vK, vL; uniform float uT;${HEAD}
+      fragmentShader: `varying vec2 vP; varying vec4 vC; varying float vK, vL; uniform float uT, uG;${HEAD}
         void main(){ float x = abs(vP.x), a = pow(max(1. - x, 0.), 2.4), core = pow(max(1. - x * 3.2, 0.), 1.2); vec3 c = vC.rgb;
           if (vK > .5) { float n = vn(vec2(vP.y * vL * 2.2 - uT * 9., x * 2. + uT * 3.)); a *= .55 + .9 * n; core *= .7 + .5 * n; }       // the beam that unmakes: it boils
-          c = c * a + (c * .4 + vec3(dot(c, vec3(.33)))) * core * 1.6; a = clamp(a + core, 0., 1.) * vC.a; gl_FragColor = vec4(c * vC.a, 0.); }`,
+          c = c * a + (c * .4 + vec3(dot(c, vec3(.33)))) * core * 1.6; a = clamp(a + core, 0., 1.) * vC.a; gl_FragColor = vec4(c * uG * vC.a, 0.); }`,
     }), 21);
     // marks on walls and floors: a scorch that glows at first and cools
     this.marks = instanced(160, [['iPos', 3], ['iSize', 1], ['iN', 3], ['iSeed', 1], ['iCol', 4]], new THREE.ShaderMaterial({
@@ -102,7 +104,7 @@ export class Fx {
   puff(p, n, { col = '#8a8078', size = .5, life = .9, speed = 1, a = .4, dir = null, grow = 1.4, up = .6 } = {}) {
     for (let i = 0; i < n; i++) { _a.set(rnd(-1, 1), rnd(-.3, 1), rnd(-1, 1)).multiplyScalar(speed); if (dir) _a.addScaledVector(dir, speed * 1.2); _a.y += up; this.add(p, { kind: SMOKE, vel: _a, life: life * rnd(.7, 1.3), size: size * rnd(.6, 1.2), grow, drag: 2.2, col, k: .35, a }); }
   }
-  light(p, col, power = 30, range = 10, life = .25) { if (!this.lights.length) return; const l = this.lights[this.li = (this.li + 1) % this.lights.length]; l.position.copy(p); l.color.set(col); l.distance = range; l.power0 = power; l.t = l.life = life; }
+  light(p, col, power = 30, range = 10, life = .25) { if (!this.lights.length) return; const l = this.lights[this.li = (this.li + 1) % this.lights.length]; l.position.copy(p); l.color.set(col); l.distance = range; l.power0 = power * .32 * this.gain.value; l.t = l.life = life; }
   mark(p, n, size, col, k = 1, a = .8) {
     const m = this.marks, c = _c.set(col); m.list[m.at] = { p: p.clone(), n: n.clone(), size, r: c.r * k, g: c.g * k, b: c.b * k, a, t: 0, seed: random() }; m.at = (m.at + 1) % m.max;
   }
@@ -118,8 +120,8 @@ export class Fx {
   blast(p, w, col, r, n) {
     const up = n || _b.set(0, 1, 0).clone();
     if (w === 'fireball') {
-      this.add(p, { kind: DOT, size: r * 1.5, life: .16, col: '#ffd9a0', k: 7 }); this.add(p, { kind: RING, size: r * .3, grow: r * 5.5, life: .3, col: '#ffb060', k: 2.4 });
-      for (let i = 0; i < 16; i++) { _a.set(rnd(-1, 1), rnd(-.4, 1), rnd(-1, 1)).normalize().multiplyScalar(rnd(2, 8)); this.add(p, { kind: FLAME, vel: _a, size: rnd(.5, 1.15), grow: 1.4, life: rnd(.3, .62), drag: 4.5, g: -2.5, col: '#ffae4a', k: 3.6 }); }
+      this.add(p, { kind: DOT, size: r * 1.2, life: .13, col: '#ffb060', k: 2.6 }); this.add(p, { kind: RING, size: r * .3, grow: r * 5.5, life: .3, col: '#ffb060', k: 2.4 });
+      for (let i = 0; i < 16; i++) { _a.set(rnd(-1, 1), rnd(-.4, 1), rnd(-1, 1)).normalize().multiplyScalar(rnd(2, 8)); this.add(p, { kind: FLAME, vel: _a, size: rnd(.5, 1.15), grow: 1.4, life: rnd(.3, .62), drag: 4.5, g: -2.5, col: '#ff9a3a', k: 2.3 }); }
       this.puff(p, 9, { size: .8, speed: 2.6, life: 1.5, a: .5, col: '#4a423c', grow: 1.7, up: 1.2 }); this.sparks(p, 34, '#ffa040', { speed: 15, life: .75, size: .03, dir: up, g: 14, k: 9 });
       this.light(p, '#ff9040', 260, r * 5, .42); this.mark(p, up, 1.15, '#ff5a18', 2.4, .95);
     } else {

@@ -34,6 +34,13 @@ projects: `PJPT1989/planar-wars`, `PJPT1989/aether-drift`, `PJPT1989/defense-of-
   --enable-unsafe-swiftshader`, plus `--disable-features=WebRtcHideLocalIpsWithMdns` for two-tab
   online tests on `index.html?panet=host=CODE,start=2,bot` and `?panet=join=CODE,bot`).
 
+## The three.js edition
+`three/` is the whole game again in three.js with Blender-made models and recorded sound (Round 2 in
+`docs/HISTORY.md`); `three/README.md` says how to build, test and change it. Rules live twice: a
+change to the Godot game's data or arenas needs `tools/dump_arenas.gd` rerun, and a change to its
+rules needs the same change in `three/src`. Its shop page is `hry-planeswalker-arena-3d.html`
+(`games/planeswalker-arena-3d/`, a copy of `three/dist`).
+
 ## Design
 - Lore: planeswalkers and planes keep their names; titles ("Chandra, Flame of Ghirapur"), models,
   weapons, arenas and all text are original. Never copy card names, card art, card text or Wizards

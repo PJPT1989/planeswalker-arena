@@ -37,7 +37,7 @@ export class View {
     this.detach();
     const m = this.m = match, L = m.level, G = this.group = new THREE.Group(), S = await loadStock();
     this.arena = arena; this.low = low; this.scene.add(G);
-    this.fx = new Fx(G, { lights: low ? 0 : 2, count: low ? 500 : 1600 });
+    this.fx = new Fx(G, { lights: low ? 0 : 2, count: low ? 500 : 1600 }); this.fx.gain.value = 1 / Math.max(.9, arena.look.exposure);
     this.key.color.set(arena.look.sunCol); this.sunDir = arena.sun.position.clone().normalize(); this.key.position.copy(this.sunDir).multiplyScalar(10);
     this.stuff = actorMaterial();
     this.who = await Promise.all(m.fighters.map(async f => {
@@ -97,7 +97,7 @@ export class View {
     if (w === 'blade') { ends.forEach((e, i) => { const n = wall(e, i); if (n) { fx.impact(e, n, col, 2); this.hear('blade_hit', e, .7); } }); return; }
     if (w !== 'lash') { fx.add(at, { kind: STAR, size: { thunder: .42, fireball: .4, disintegrate: .5 }[w] || .17 * (.8 + random() * .5), life: .06, col, k: 3.4 }); fx.add(at, { kind: DOT, size: w === 'repeater' || w === 'pulse' ? .16 : .45, life: .07, col, k: 2.6 }); if (random() < (w === 'repeater' || w === 'pulse' ? .4 : 1)) fx.light(at, col, w === 'thunder' || w === 'fireball' || w === 'disintegrate' ? 60 : 16, 9, .12); }
     if (w === 'repeater') ends.forEach((e, i) => { if (random() < .7) fx.beam(at, e, col, { w: .02, life: .07, k: 3 }); const n = wall(e, i); if (n) { fx.impact(e, n, col); if (random() < .35) this.hear('ricochet', e, .4); } });
-    else if (w === 'thunder') { ends.forEach((e, i) => { fx.beam(at, e, '#bfe0ff', { w: .035, life: .12, k: 4, jit: .1, seg: 5 }); const n = wall(e, i); if (n) fx.impact(e, n, col); }); fx.puff(at, 3, { size: .15, speed: .8, a: .25, dir: f.aim(_b).clone() }); }
+    else if (w === 'thunder') { ends.forEach((e, i) => { fx.beam(at, e, '#a8d0ff', { w: .03, life: .1, k: 2, jit: .1, seg: 5 }); const n = wall(e, i); if (n) fx.impact(e, n, col); }); fx.puff(at, 3, { size: .15, speed: .8, a: .25, dir: f.aim(_b).clone() }); }
     else if (w === 'disintegrate') ends.forEach((e, i) => {
       fx.beam(at, e, col, { w: .34, life: .75, k: 2.6, kind: 1 }); fx.beam(at, e, '#ffe4ff', { w: .07, life: .3, k: 6 }); const n = wall(e, i), l = at.distanceTo(e), d = _b.copy(e).sub(at).normalize().clone(); if (n) { fx.impact(e, n, col, 4); fx.light(e, col, 80, 9, .3); }
       for (let k = 0; k < min(l, 60); k += .7) { const a = k * 2.2, s = _c.crossVectors(d, UP).normalize(), u = _n.crossVectors(s, d); fx.add(_a.copy(at).addScaledVector(d, k).addScaledVector(s, cos(a) * .14).addScaledVector(u, sin(a) * .14), { kind: DOT, size: .05, life: .5 + random() * .5, vel: _d.copy(s).multiplyScalar(cos(a) * .5).addScaledVector(u, sin(a) * .5), col, k: 4 }); }
@@ -175,8 +175,8 @@ export class View {
       if (f.alive && f.beamOn && f.weapon === 'lash') {
         const p = this.muzzle(f, V()); let e;
         if (f.local && f.beamEnd) e = f.beamEnd; else { f.aim(_d); f.eye(_a); const l = m.level.ray(_a, _d, 25); e = _a.addScaledVector(_d, l < 0 ? 25 : l).clone(); }
-        fx.beam(p, e, '#8fb0ff', { w: .11, life: .001, k: 2, jit: .22, seg: 12 }); fx.beam(p, e, '#dfe8ff', { w: .045, life: .001, k: 6, jit: .13, seg: 14 }); if (random() < .4) fx.beam(p, e, '#6f8cff', { w: .03, life: .05, k: 3, jit: .6, seg: 12 });
-        fx.sprite(e, .3 + random() * .25, '#a8c0ff', 3); fx.sprite(p, .12, '#c8d8ff', 3); if (random() < .5) fx.sparks(e, 2, '#cfe0ff', { speed: 5, life: .25 }); if (random() < .12) fx.light(e, '#9fb8ff', 40, 7, .12);
+        fx.beam(p, e, '#7f9cff', { w: .1, life: .001, k: 1.1, jit: .22, seg: 12 }); fx.beam(p, e, '#b4c4ff', { w: .035, life: .001, k: 2.2, jit: .13, seg: 14 }); if (random() < .4) fx.beam(p, e, '#6f8cff', { w: .03, life: .05, k: 1.6, jit: .2, seg: 12 });
+        fx.sprite(e, .3 + random() * .25, '#8fa8ff', 1.4); fx.sprite(p, .12, '#a8c0ff', 1.2); if (random() < .5) fx.sparks(e, 2, '#cfe0ff', { speed: 5, life: .25 }); if (random() < .12) fx.light(e, '#9fb8ff', 40, 7, .12);
         b.heat = max(b.heat, .5); if (self) { this.arms.heat = max(this.arms.heat, .5); this.flash.color.set('#a8c0ff'); this.flash.intensity = 1 + random(); }
         const d = self ? 0 : p.distanceTo(cam.position); if (d < near) { near = d; lash = p.clone(); }
       }

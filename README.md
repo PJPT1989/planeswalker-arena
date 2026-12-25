@@ -100,6 +100,9 @@ if the first match runs slowly; your own choice is remembered.
 - Browser: `tools/export_web.sh` builds `build/web/` (upload the whole folder; see
   `tools/web/HOW-TO-UPLOAD.txt`).
 
+## The three.js edition
+The same game with Blender-made graphics and recorded sound is in [`three/`](three/README.md).
+
 ## Files
 | Path | What |
 | --- | --- |

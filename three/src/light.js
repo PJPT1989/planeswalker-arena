@@ -6,7 +6,7 @@ import * as THREE from 'three';
 const blank = () => { const t = new THREE.Data3DTexture(new Uint8Array(4).fill(128), 1, 1, 1); t.needsUpdate = true; return t; };
 export const shared = {
   uPA: { value: blank() }, uPB: { value: blank() }, uPLo: { value: new THREE.Vector3() }, uPSize: { value: new THREE.Vector3(1, 1, 1) }, uPN: { value: new THREE.Vector3(1, 1, 1) },
-  uTime: { value: 0 }, uFogCol: { value: new THREE.Color() }, uFogK: { value: 0 }, uSunVis: { value: 1 }, uSpec: { value: 1 }, uLit: { value: 1 },
+  uTime: { value: 0 }, uFogCol: { value: new THREE.Color() }, uFogK: { value: 0 }, uSunVis: { value: 1 }, uSpec: { value: 1 }, uLit: { value: 1 }, uLift: { value: new THREE.Color(0, 0, 0) },
 };
 
 export function setProbes({ lo, hi, n }, bytes) {
@@ -23,7 +23,7 @@ export function setProbes({ lo, hi, n }, bytes) {
 
 export const PROBE = /* glsl */`
 precision highp sampler3D;
-uniform sampler3D uPA, uPB; uniform vec3 uPLo, uPSize, uPN, uFogCol; uniform float uFogK, uTime, uSpec, uLit;
+uniform sampler3D uPA, uPB; uniform vec3 uPLo, uPSize, uPN, uFogCol; uniform float uFogK, uTime, uSpec, uLit; uniform vec3 uLift;
 vec3 probeAt(vec3 w){ return ((w - uPLo) / uPSize * (uPN - 1.) + .5) / uPN; }
 vec3 probeAvg(vec3 w){ vec3 c = texture(uPA, probeAt(w)).rgb; return c * c * 4.; }
 vec3 probeDir(vec3 w){ return texture(uPB, probeAt(w)).rgb * 2. - 1.; }
@@ -44,7 +44,7 @@ vec3 bump(vec3 n, vec2 uv, vec2 t, vec3 pos){
 /** Replaces the engine's sky light by `baked` (light arriving at the surface) and dims reflections where little light gets. */
 export const BAKED = /* glsl */`
 #include <lights_fragment_maps>
-irradiance = baked * PI;
+irradiance = (baked + uLift) * PI;
 { float open = clamp(dot(baked, vec3(.35, .5, .15)) * uSpec, 0., 1.); radiance *= open;
   // a highlight from the direction most of the baked light comes from
   vec3 L = normalize((viewMatrix * vec4(bakedDir, 0.)).xyz + geometryNormal * .001), H = normalize(L + geometryViewDir);

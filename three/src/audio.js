@@ -5,6 +5,7 @@ import SOUNDS from './sounds.json';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 // how soon the same sound may play again (seconds)
+const PAD = .12;                 // seconds before and after a loop in its file, see gen_audio.py
 const GAP = { repeater: .05, pulse: .05, pop: .06, blade_hit: .1, ricochet: .08, overload: .3, step_: .05 };
 // how far each carries (metres to half as loud)
 const REACH = { boom: 17, thunder: 13, disintegrate: 16, fireball: 11, step_: 4.5, item_back: 5, ricochet: 6, respawn: 7, pad: 9 };
@@ -67,7 +68,7 @@ export class Audio {
     const c = this.ctx;
     return this.loops[name] ||= (() => {
       const g = c.createGain(), p = c.createStereoPanner(), out = { gain: g.gain, pan: p.pan }; g.gain.value = 0; g.connect(p).connect(to);
-      if (SOUNDS[name]) this.load(name).then(b => { if (!b || out.dead) return; const s = out.src = c.createBufferSource(); s.buffer = b; s.loop = true; s.loopStart = SOUNDS.pad; s.loopEnd = SOUNDS.pad + SOUNDS[name].loop; s.connect(g); s.start(0, SOUNDS.pad + Math.random() * SOUNDS[name].loop * .5); });
+      if (SOUNDS[name]) this.load(name).then(b => { if (!b || out.dead) return; const s = out.src = c.createBufferSource(); s.buffer = b; s.loop = true; s.loopStart = PAD; s.loopEnd = PAD + SOUNDS[name].loop; s.connect(g); s.start(0, PAD + Math.random() * SOUNDS[name].loop * .5); });
       out.stop = () => { out.dead = true; g.gain.setTargetAtTime(0, c.currentTime, .5); setTimeout(() => { try { out.src?.stop(); } catch { /* never began */ } p.disconnect(); }, 2500); delete this.loops[name]; };
       return out;
     })();

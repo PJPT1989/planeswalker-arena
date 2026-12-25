@@ -194,11 +194,11 @@ const stage = {
         const pl = new Actor((await loadStock()).base, { view: true }); pl.position.y = -.26; pl.scale.setScalar(.9); S.add(this.plinth = pl);
       }
       this.keep = Object.fromEntries(Object.entries(shared).map(([k, u]) => [k, u.value])); const one = v => { const t = new THREE.Data3DTexture(new Uint8Array(4).fill(v), 1, 1, 1); t.needsUpdate = true; return t; }; this.pa ||= one(70); this.pb ||= one(128);
-      Object.assign(shared.uPA, { value: this.pa }); Object.assign(shared.uPB, { value: this.pb }); shared.uFogK.value = 0; shared.uSpec.value = 1; shared.uLit.value = 1; this.on = true;
+      Object.assign(shared.uPA, { value: this.pa }); Object.assign(shared.uPB, { value: this.pb }); shared.uFogK.value = 0; shared.uSpec.value = 1; shared.uLit.value = 1; shared.uLift.value = new THREE.Color(0, 0, 0); this.on = true;
       post.use(S, this.cam); post.mood({ exposure: 1, sat: 1.08, bloom: .14 }); post.uniforms.uHurt.value = post.uniforms.uDead.value = 0; post.uniforms.uTint.value.w = 0; $('#hud').hidden = true;
     }
     if (this.body) this.scene.remove(this.body);
-    const b = this.body = new Body(await loadActor(id), { view: true }), w = WALKERS[id]; b.position.y = .13; b.team = teamColor(-1); this.scene.add(b); this.rim.color.set(w.glow); this.wall.material.uniforms.uC.value.set(w.glow); this.plinth.mat.u.uTeam.value.set(w.glow); this.weapon = SIGN[id]; this.t = 0;
+    const b = this.body = new Body(await loadActor(id), { view: true }), w = WALKERS[id]; b.position.y = .04; b.team = teamColor(-1); this.scene.add(b); this.rim.color.set(w.glow); this.wall.material.uniforms.uC.value.set(w.glow); this.plinth.mat.u.uTeam.value.set(w.glow); this.weapon = SIGN[id]; this.t = 0;
   },
   frame(dt) {
     this.t += dt; if (!this.drag) this.turn += dt * .45; shared.uTime.value += dt; this.cam.position.set(-.62 * Math.min(1, this.cam.aspect / 1.6), 1.25, 5.1); this.cam.rotation.set(-.045, 0, 0); this.cam.aspect = innerWidth / innerHeight; this.cam.updateProjectionMatrix();
@@ -293,11 +293,11 @@ Object.assign(acts, {
 function nstart() { if (!game.free && !testArgs.bot) lock(); const s = net.setup; net.start({ mode: s.mode, map: s.map, limit: s.limit, minutes: s.minutes, fighters: lineup(net.people.map(p => ({ ...p, bot: -1 })), Math.min(12, net.people.length + s.bots), s.skill, s.mode, shuffle(WALKER_ORDER)) }); }
 /** Online the host's setup arrives as it is for everyone: find who plays here. */
 function begin(cfg, online = false) { return load(online ? { ...cfg, me: cfg.fighters.findIndex(f => f.peer === net.myId && !(f.bot >= 0)), guest: !net.isHost, autopilot: !!testArgs.bot } : cfg, online); }
-function testStart() { if (testArgs.start && net.isHost && !net.inMatch && !game.tested && net.people.length >= Number(testArgs.start)) { game.tested = true; if (testArgs.minutes) net.setup.minutes = Number(testArgs.minutes); if (testArgs.mode) net.set('mode', testArgs.mode); if (testArgs.map) net.set('map', testArgs.map); if (testArgs.limit) net.setup.limit = Number(testArgs.limit); setTimeout(nstart, 600); } }
+function testStart() { if (testArgs.start && net.isHost && !net.inMatch && !game.tested && net.people.length >= Number(testArgs.start)) { game.tested = true; if (testArgs.mode) net.set('mode', testArgs.mode); if (testArgs.map) net.set('map', testArgs.map); if (testArgs.minutes) net.setup.minutes = Number(testArgs.minutes); if (testArgs.limit) net.setup.limit = Number(testArgs.limit); setTimeout(nstart, 600); } }
 
 // --- begin ---
 
-Object.assign(game, { size, icon: async w => new Actor(await loadActor(w), { view: true }), begin, acts, play, tick, draw, keys, camera, scene });
+Object.assign(game, { size, zero: ZERO, icon: async w => new Actor(await loadActor(w), { view: true }), begin, acts, play, tick, draw, keys, camera, scene });
 size();
 if (testArgs.host || testArgs.join) { net.role = ''; game.free = false; if (testArgs.host) { net.host('Host', 'chandra'); screen('lobby', ''); lobby(); } else { screen('multi', ''); net.join(testArgs.join, 'Guest', 'jace'); } $('#loading').classList.add('done'); } else if (param('test', true)) { game.free = true; game.loading = false; $('#loading').classList.add('done'); title(); } else { title(); demo().then(() => { if (inviteCode()) multi(); }); }
 game.booted = true;
