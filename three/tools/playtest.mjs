@@ -11,12 +11,12 @@ mkdirSync(out, { recursive: true });
 const s = await serve([root + 'dist']), b = await chromium.launch({ args: GPU }), p = await b.newPage({ viewport: { width: 1280, height: 720 } });
 let bad = 0;
 p.on('console', m => { if (['error', 'warning'].includes(m.type()) && !/GPU stall|swiftshader|AudioContext/i.test(m.text())) { bad++; console.log(m.text().slice(0, 900)); } }); p.on('pageerror', e => { bad++; console.log('PAGE', e.stack); });
-await p.goto(s.url + '?test=1&quality=medium'); await p.waitForFunction('window.game?.booted', null, { timeout: 60000 });
+await p.goto(s.url + '?test=1&quality=' + (process.env.QUALITY || 'medium')); await p.waitForFunction('window.game?.booted', null, { timeout: 60000 });
 // the page's own loop is stopped: time moves only when a test says so
 await p.evaluate(() => { game.renderer.setAnimationLoop(null); game.size?.(); window.now = performance.now(); window.go = (sec, dt = 1 / 30) => { game.noDraw = true; for (let t = 0; t < sec; t += dt) { now += dt * 1000; game.last = now - dt * 1000; game.tick(now); } game.noDraw = false; now += 16; game.last = now - 16; if (!window.lazy) game.tick(now); }; });
 const shot = async name => { const u = await p.evaluate(() => { game.renderer.getContext().finish(); return 1; }); writeFileSync(`${out}/${name}.jpg`, await p.screenshot({ type: 'jpeg', quality: 88 })); return u; };
 const begin = cfg => p.evaluate(async c => { const { lineup } = game; await game.begin(c); }, cfg);
-const people = (walker, n, mode, D) => { const o = [{ name: 'Petr', walker, peer: 1, bot: 3, team: -1 }]; for (const w of D.WALKER_ORDER) if (w !== walker && o.length < n) o.push({ name: D.WALKERS[w].name, walker: w, peer: 1, bot: 2 }); o[0].bot = -1; o.forEach((f, i) => { f.team = D.MODES[mode].teams ? i % 2 : -1; }); return o; };
+const people = (walker, n, mode, D) => { const o = [{ name: 'Planeswalker', walker, peer: 1, bot: 3, team: -1 }]; for (const w of D.WALKER_ORDER) if (w !== walker && o.length < n) o.push({ name: D.WALKERS[w].name, walker: w, peer: 1, bot: 2 }); o[0].bot = -1; o.forEach((f, i) => { f.team = D.MODES[mode].teams ? i % 2 : -1; }); return o; };
 const D = await p.evaluate(() => game.D);
 for (const job of jobs) {
   const [what, map, mode = 'ffa', secs = '12', shots = '3', walker = 'chandra', weapon] = job.split(':');

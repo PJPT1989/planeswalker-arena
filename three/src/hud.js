@@ -37,7 +37,8 @@ export class Hud {
   killed(t, k, w, head) {
     if (!this.on) return;
     const me = this.m.player, nm = f => `<b style="color:${this.tint(f)}">${esc(f.name)}</b>`;
-    this.line(k ? `${nm(k)}<img src="${icon(w)}" alt="${esc(WEAPONS[w]?.name || w)}">${head ? 'headshot' : ''}${nm(t)}` : `${nm(t)} ${{ lava: 'fell into the fire', void: 'fell into the void' }[w] || 'blew up'}`, k === me || t === me);
+    const fell = { lava: 'the fire', void: 'the void' }[w];
+    this.line(k && fell ? `${nm(k)}<span>knocked</span>${nm(t)}<span>into ${fell}</span>` : k ? `${nm(k)}<img src="${icon(w)}" alt="${esc(WEAPONS[w]?.name || w)}">${head ? 'headshot' : ''}${nm(t)}` : `${nm(t)} ${fell ? 'fell into ' + fell : 'blew up'}`, k === me || t === me);
     if (k === me && t !== me) {
       const now = this.m.clock; this.streak = now - this.lastFrag < 4 ? this.streak + 1 : 1; this.lastFrag = now;
       const st = this.m.standings(), place = st.indexOf(me) + 1, sub = this.streak > 1 ? ['', '', 'Double', 'Triple', 'Quadruple'][this.streak] ? `${['', '', 'Double', 'Triple', 'Quadruple'][this.streak]} frag` : `${this.streak} in a row` : this.m.teams ? '' : `${ord(place)} place with ${me.score.frags}`;

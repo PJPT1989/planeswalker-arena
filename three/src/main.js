@@ -198,7 +198,7 @@ const stage = {
       post.use(S, this.cam); post.mood({ exposure: 1, sat: 1.08, bloom: .14 }); post.uniforms.uHurt.value = post.uniforms.uDead.value = 0; post.uniforms.uTint.value.w = 0; $('#hud').hidden = true;
     }
     if (this.body) this.scene.remove(this.body);
-    const b = this.body = new Body(await loadActor(id), { view: true }), w = WALKERS[id]; b.position.y = .04; b.team = teamColor(-1); this.scene.add(b); this.rim.color.set(w.glow); this.wall.material.uniforms.uC.value.set(w.glow); this.plinth.mat.u.uTeam.value.set(w.glow); this.weapon = SIGN[id]; this.t = 0;
+    const b = this.body = new Body(await loadActor(id), { view: true }), w = WALKERS[id]; b.position.y = -.05; b.team = teamColor(-1); this.scene.add(b); this.rim.color.set(w.glow); this.wall.material.uniforms.uC.value.set(w.glow); this.plinth.mat.u.uTeam.value.set(w.glow); this.weapon = SIGN[id]; this.t = 0;
   },
   frame(dt) {
     this.t += dt; if (!this.drag) this.turn += dt * .45; shared.uTime.value += dt; this.cam.position.set(-.62 * Math.min(1, this.cam.aspect / 1.6), 1.25, 5.1); this.cam.rotation.set(-.045, 0, 0); this.cam.aspect = innerWidth / innerHeight; this.cam.updateProjectionMatrix();
