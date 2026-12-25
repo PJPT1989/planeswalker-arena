@@ -486,8 +486,26 @@ def main():
         x = grade(id, x)
         g = np.sqrt(np.clip(x / RANGE, 0, 1)) * 255
         g += np.random.RandomState(1).uniform(-.6, .6, g.shape[:2])[..., None]
-        Image.fromarray(np.clip(np.round(g), 0, 255).astype(np.uint8)).save(OUT + id + ".webp", quality=84, method=5)
+        g = np.clip(np.round(g), 0, 255).astype(np.uint8)
+        if id == "neon": g = adverts(g)
+        Image.fromarray(g).save(OUT + id + ".webp", quality=84, method=5)
         print(id, os.path.getsize(OUT + id + ".webp") // 1024, "KB", "mean", x.mean((0, 1)).round(2), "max", x.max().round(1), flush=True)
+
+
+def adverts(g):
+    """The two big screens of the neon city are flat pink: gives them a picture, a striped sun over waves."""
+    from scipy import ndimage
+    a = g.astype(int); marks, _ = ndimage.label((a[..., 0] > 180) & (a[..., 1] < 100) & (a[..., 2] > 140))
+    for i, s in enumerate(ndimage.find_objects(marks), 1):
+        on = marks[s] == i; h, w = on.shape
+        if on.sum() < 6000: continue
+        y, x = np.mgrid[0:h, 0:w]; x = (x / w - .5) * w / h * 2; y = y / h * 2 - 1
+        r = np.hypot(x, y + .25); sun = (r < .42) & ~((y > -.25) & (np.sin((y + .25) * 48) > .35))
+        wave = (y > .32) & (np.sin((y - .32) * 34 + np.sin(x * 9) * 1.1) > .45); edge = (np.abs(x) > w / h - .05) | (np.abs(y) > .95)
+        pic = np.zeros((h, w, 3)) + (52, 14, 62); pic[(np.abs(r - .56) < .025)] = (70, 170, 190); pic[sun] = (226, 92, 120); pic[wave] = (70, 190, 210); pic[edge] = (207, 64, 171)
+        pic *= .85 + .15 * np.sin(np.arange(h) * 1.6)[:, None, None]
+        g[s][on] = np.clip(pic, 0, 255).astype(np.uint8)[on]
+    return g
 
 
 def grade(id, x):
