@@ -6,9 +6,8 @@ fighters. It is Petr's project; he describes features in plain language and expe
 tested and shown with screenshots. `README.md` is the player-facing guide and must stay accurate
 when gameplay changes. `docs/HISTORY.md` has every request Petr made and what was built. Sister
 projects: `PJPT1989/planar-wars`, `PJPT1989/aether-drift`, `PJPT1989/defense-of-the-planes` and
-`PJPT1989/ashen-depths` (same tooling). The web build is published on Petr's shop
-(`PJPT1989/tomano-collection-shop`, `hry-planeswalker-arena.html`, imported with its
-`tools/game_import.py`).
+`PJPT1989/ashen-depths` (same tooling). The three.js edition (`three/`, see below) is what
+Petr's shop publishes (`PJPT1989/tomano-collection-shop`, `hry-planeswalker-arena.html`).
 
 ## Running and testing (cloud or Linux)
 - `tools/setup_godot.sh` installs Godot 4.3 as `~/.local/bin/godot` and imports the project (the
@@ -33,6 +32,14 @@ projects: `PJPT1989/planar-wars`, `PJPT1989/aether-drift`, `PJPT1989/defense-of-
   (Playwright is preinstalled; launch with `--use-gl=angle --use-angle=swiftshader
   --enable-unsafe-swiftshader`, plus `--disable-features=WebRtcHideLocalIpsWithMdns` for two-tab
   online tests on `index.html?panet=host=CODE,start=2,bot` and `?panet=join=CODE,bot`).
+
+## The three.js edition
+`three/` is the whole game again in three.js with Blender-made models and recorded sound (Round 2 in
+`docs/HISTORY.md`); `three/README.md` says how to build, test and change it. Rules live twice: a
+change to the Godot game's data or arenas needs `tools/dump_arenas.gd` rerun, and a change to its
+rules needs the same change in `three/src`. This is the edition live on the shop
+(`hry-planeswalker-arena.html` starts `games/planeswalker-arena-3d/`, a copy of `three/dist`); the
+Godot web build is still in the shop's `games/planeswalker-arena/` but unused.
 
 ## Design
 - Lore: planeswalkers and planes keep their names; titles ("Chandra, Flame of Ghirapur"), models,

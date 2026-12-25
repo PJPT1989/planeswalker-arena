@@ -28,3 +28,24 @@ host-run online rooms like Planar Wars, published on the shop.
   picker with a turning model, options (mouse, field of view, graphics, sound), pause.
 - Online rooms for up to eight people plus bots (WebRTC in the browser, ENet on a computer).
 - Tests: bot-only simulation of every arena and mode, a visual smoke test, a two-copy online test.
+
+## Round 2: three.js, Blender and recorded sound
+**Request (Petr):** "lets also update the visuals/audio for planeswalker arena game in eshop. Again,
+use three.js/blender for visuals and pick appropriate sound bites from audio folder on my pc"
+
+**Decided:** the whole game at once, like Aether Drift; rules, layouts and numbers stay; first on a
+hidden shop page, and the live game is replaced only when Petr says so.
+
+**Built (`three/`):**
+- The engine rewritten in JavaScript from the Godot rules (movement, seven weapons, bots, three
+  modes, online rooms), checked with the same bot-only matches.
+- All ten arenas remodelled in Blender on the same layouts, with baked light, a live sun, painted
+  skies and scenery around them; pads, portals, lava, water, banners and braziers move.
+- Twelve new planeswalkers and seven weapons, animated in code; first-person arms and weapons;
+  sparks, blasts, lightning, beams and scorch marks.
+- About 90 sounds, an ambience per arena and two pieces of music, cut and mixed from Petr's folder
+  of recordings.
+- New title, menus, planeswalker picker and match display.
+
+**Live:** Petr tried it on the hidden page and said "put it live" (2026-12-25); it replaced the Godot
+version on the shop.

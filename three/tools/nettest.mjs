@@ -1,0 +1,12 @@
+// An online match between two browser tabs, each played by a bot: node tools/nettest.mjs [mode] [arena] [minutes]
+import { createRequire } from 'node:module';
+import { serve, GPU } from './serve.mjs';
+const { chromium } = createRequire('/opt/node22/lib/node_modules/')('playwright');
+const [mode='ctf',map='keeps',minutes='1']=process.argv.slice(2);
+const s = await serve([new URL('../dist', import.meta.url).pathname]), b = await chromium.launch({ args: [...GPU,'--disable-features=WebRtcHideLocalIpsWithMdns'] }), c = await b.newContext({viewport:{width:320,height:180}});
+const ps=[]; for (const q of [`host=ABCDE,start=2,bot,mode=${mode},map=${map},minutes=${minutes}`,'join=ABCDE,bot']) { const p=await c.newPage(); p.on('console',m=>{ if(['error'].includes(m.type())) console.log(q.slice(0,4), m.text().slice(0,500)); }); p.on('pageerror',e=>console.log(q.slice(0,4),e.stack)); await p.goto(s.url+`?quality=low&panet=${q}`); await p.waitForFunction('window.game?.booted'); await p.evaluate(()=>{game.noDraw=true;}); ps.push(p); await p.waitForTimeout(500);}
+const t0=Date.now(); let mid=false;
+while(Date.now()-t0<240000){ await ps[0].waitForTimeout(2000); const r=await Promise.all(ps.map(p=>p.evaluate(()=>{const m=game.match; return m&&{t:Math.round(m.clock??m.time??0),over:m.over,scr:game.screen,load:game.loading,f:m.fighters.map(f=>f.name+':'+f.score.frags+'/'+f.score.deaths+'/'+(f.score.caps??'')).join(' '),ts:JSON.stringify(m.teamScore??m.teams??'') , pos:m.fighters.slice(0,4).map(f=>f.pos.toArray().map(x=>+x.toFixed(1)).join(',')).join(' | '),hp:m.fighters.map(f=>f.health|0).join()}})));
+ if(!mid&&r[0]&&r[1]&&!r[1].load&&Date.now()-t0>25000){mid=true;console.log('MID\n',r[0],'\n',r[1]);}
+ if(r[0]?.over&&r[1]?.over){await ps[0].waitForTimeout(500);console.log('OVER',Date.now()-t0); const x=await Promise.all(ps.map(p=>p.evaluate(()=>game.match.fighters.map(f=>f.name+':'+JSON.stringify(f.score)).join(' ')+JSON.stringify(game.match.teamScore||''))));console.log(x[0]);console.log(x[0]===x[1]?'IDENTICAL':'DIFFERENT\n'+x[1]); await ps[0].waitForTimeout(10000); console.log(await Promise.all(ps.map(p=>p.evaluate(()=>[game.screen,game.online,game.net.people.length,String(game.broken||'')]))));break;} if(!r[0]&&Date.now()-t0>60000){console.log('no match',await Promise.all(ps.map(p=>p.evaluate(()=>[game.screen,game.net.status,game.net.role]))));break;}}
+await b.close(); s.close();
