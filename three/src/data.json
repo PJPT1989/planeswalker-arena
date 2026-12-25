@@ -1,0 +1,1171 @@
+{
+ "MAX_FIGHTERS": 12,
+ "TEAM_NAMES": [
+  "Red",
+  "Blue"
+ ],
+ "TEAM_COLORS": [
+  "#f24033",
+  "#408cff"
+ ],
+ "FFA_COLOR": "#f2d98c",
+ "RUN_SPEED": 9,
+ "GROUND_ACCEL": 10,
+ "AIR_ACCEL": 1.6,
+ "FRICTION": 6,
+ "STOP_SPEED": 2.5,
+ "JUMP_SPEED": 7.2,
+ "GRAVITY": 20,
+ "EYE": 1.6,
+ "HEIGHT": 1.8,
+ "RADIUS": 0.4,
+ "HEAD_Y": 1.45,
+ "START_HEALTH": 100,
+ "MAX_HEALTH": 200,
+ "MAX_ARMOR": 200,
+ "ARMOR_ABSORB": 0.66,
+ "SELF_DAMAGE": 0.5,
+ "RESPAWN_DELAY": 1.6,
+ "FLAG_RETURN": 30,
+ "WALKERS": {
+  "chandra": {
+   "name": "Chandra",
+   "full": "Chandra, Flame of Ghirapur",
+   "plane": "Kaladesh",
+   "hair": "flame",
+   "build": 0.95,
+   "skin": "#edb894",
+   "hair_col": "#ff731a",
+   "main": "#b82914",
+   "second": "#593826",
+   "trim": "#f2b34d",
+   "glow": "#ff8c26",
+   "extra": "goggles",
+   "blurb": "A pyromancer from Kaladesh who answers most questions with fire."
+  },
+  "jace": {
+   "name": "Jace",
+   "full": "Jace, Weaver of Thoughts",
+   "plane": "Vryn",
+   "hair": "hood",
+   "build": 0.95,
+   "skin": "#e6bd9e",
+   "hair_col": "#40332e",
+   "main": "#1f479e",
+   "second": "#d1d6e6",
+   "trim": "#bfd9ff",
+   "glow": "#59bfff",
+   "extra": "cape",
+   "blurb": "A telepath who reads his opponents a moment before they move."
+  },
+  "liliana": {
+   "name": "Liliana",
+   "full": "Liliana, Mistress of the Grave",
+   "plane": "Dominaria",
+   "hair": "veil",
+   "build": 0.9,
+   "skin": "#e0c2b3",
+   "hair_col": "#1a141a",
+   "main": "#381a47",
+   "second": "#140f14",
+   "trim": "#ccbfb3",
+   "glow": "#b359ff",
+   "extra": "",
+   "blurb": "A necromancer who has never once lost an argument with the dead."
+  },
+  "gideon": {
+   "name": "Gideon",
+   "full": "Gideon, Shield of the Gatewatch",
+   "plane": "Theros",
+   "hair": "short",
+   "build": 1.12,
+   "skin": "#c79473",
+   "hair_col": "#261a14",
+   "main": "#e0dbcc",
+   "second": "#d99e38",
+   "trim": "#ffd166",
+   "glow": "#ffd966",
+   "extra": "",
+   "blurb": "A soldier with an unbreakable shield of light and a will even harder to break."
+  },
+  "nissa": {
+   "name": "Nissa",
+   "full": "Nissa, Heart of the Wilds",
+   "plane": "Zendikar",
+   "hair": "long",
+   "build": 0.9,
+   "skin": "#d1b38c",
+   "hair_col": "#40bf4d",
+   "main": "#296b33",
+   "second": "#614729",
+   "trim": "#99d959",
+   "glow": "#66ff73",
+   "extra": "ears",
+   "blurb": "An animist elf; the land itself picks her fights for her."
+  },
+  "ajani": {
+   "name": "Ajani",
+   "full": "Ajani, Mane of Naya",
+   "plane": "Naya",
+   "hair": "mane",
+   "build": 1.15,
+   "skin": "#d9b880",
+   "hair_col": "#f5f0db",
+   "main": "#e6e0d1",
+   "second": "#805933",
+   "trim": "#f2bf4d",
+   "glow": "#ffeb99",
+   "extra": "axe",
+   "blurb": "A white-maned leonin who fights for his pride and his friends."
+  },
+  "teferi": {
+   "name": "Teferi",
+   "full": "Teferi, Keeper of Hours",
+   "plane": "Dominaria",
+   "hair": "bald",
+   "build": 1,
+   "skin": "#5c3d2b",
+   "hair_col": "#e6e6e0",
+   "main": "#ebebf2",
+   "second": "#336bb8",
+   "trim": "#f2cc66",
+   "glow": "#8cd9ff",
+   "extra": "staff",
+   "blurb": "A time mage. He is never late, and rarely where you expect."
+  },
+  "sorin": {
+   "name": "Sorin",
+   "full": "Sorin, Old Blood of Innistrad",
+   "plane": "Innistrad",
+   "hair": "long",
+   "build": 1.02,
+   "skin": "#e6e0db",
+   "hair_col": "#ebebf0",
+   "main": "#1f1a1f",
+   "second": "#8c0f14",
+   "trim": "#bfbfcc",
+   "glow": "#ff3333",
+   "extra": "cape",
+   "blurb": "An ancient vampire with very old grudges and very sharp teeth."
+  },
+  "karn": {
+   "name": "Karn",
+   "full": "Karn, the Silver Maker",
+   "plane": "Dominaria",
+   "hair": "bald",
+   "build": 1.25,
+   "skin": "#b8bdc7",
+   "hair_col": "#b8bdc7",
+   "main": "#9ea3b3",
+   "second": "#737885",
+   "trim": "#e0e6f2",
+   "glow": "#b3e6ff",
+   "extra": "golem",
+   "blurb": "A silver golem who built half the artifacts you are shooting at him."
+  },
+  "vraska": {
+   "name": "Vraska",
+   "full": "Vraska, Queen Below",
+   "plane": "Ravnica",
+   "hair": "tendrils",
+   "build": 0.95,
+   "skin": "#6b996b",
+   "hair_col": "#4d7a4d",
+   "main": "#4d2452",
+   "second": "#2e261a",
+   "trim": "#d9b34d",
+   "glow": "#e6d94d",
+   "extra": "",
+   "blurb": "A gorgon assassin. Do not meet her eyes. Do not miss either."
+  },
+  "ral": {
+   "name": "Ral",
+   "full": "Ral, Storm in a Bottle",
+   "plane": "Ravnica",
+   "hair": "spikes",
+   "build": 0.98,
+   "skin": "#e6bf9e",
+   "hair_col": "#e6e6f2",
+   "main": "#333866",
+   "second": "#8c6633",
+   "trim": "#66bfff",
+   "glow": "#8cccff",
+   "extra": "coil",
+   "blurb": "A storm mage with a lightning coil strapped to his arm."
+  },
+  "kaya": {
+   "name": "Kaya",
+   "full": "Kaya, Ghost Walker",
+   "plane": "Tolvada",
+   "hair": "long",
+   "build": 0.92,
+   "skin": "#805c47",
+   "hair_col": "#1f141a",
+   "main": "#592e66",
+   "second": "#d9d6d1",
+   "trim": "#bf8cf2",
+   "glow": "#cc99ff",
+   "extra": "",
+   "blurb": "A ghost assassin who walks through walls, and sometimes through you."
+  }
+ },
+ "WALKER_ORDER": [
+  "chandra",
+  "jace",
+  "liliana",
+  "gideon",
+  "nissa",
+  "ajani",
+  "teferi",
+  "sorin",
+  "karn",
+  "vraska",
+  "ral",
+  "kaya"
+ ],
+ "WEAPONS": {
+  "blade": {
+   "name": "Spellblade",
+   "kind": "melee",
+   "dmg": 50,
+   "rate": 0.55,
+   "range": 2.4,
+   "ammo": [
+    -1,
+    0,
+    0
+   ],
+   "color": "#ffd980",
+   "bot": [
+    0,
+    3,
+    0.3
+   ],
+   "desc": "A blade of light for when the mana runs dry."
+  },
+  "repeater": {
+   "name": "Spark Repeater",
+   "kind": "hitscan",
+   "dmg": 7,
+   "rate": 0.1,
+   "spread": 0.025,
+   "range": 120,
+   "ammo": [
+    100,
+    50,
+    200
+   ],
+   "color": "#ffe68c",
+   "bot": [
+    0,
+    40,
+    0.5
+   ],
+   "desc": "Quick sparks of mana. Never great, never useless."
+  },
+  "thunder": {
+   "name": "Thunderclap",
+   "kind": "pellets",
+   "dmg": 8,
+   "pellets": 11,
+   "rate": 1,
+   "spread": 0.07,
+   "range": 60,
+   "ammo": [
+    10,
+    10,
+    25
+   ],
+   "color": "#cce6ff",
+   "bot": [
+    0,
+    10,
+    0.9
+   ],
+   "desc": "A blast of thunder that shreds anyone close."
+  },
+  "pulse": {
+   "name": "Aether Pulse",
+   "kind": "projectile",
+   "dmg": 20,
+   "splash": 15,
+   "radius": 1.6,
+   "speed": 45,
+   "rate": 0.11,
+   "knock": 3,
+   "ammo": [
+    50,
+    50,
+    200
+   ],
+   "color": "#59f2ff",
+   "bot": [
+    0,
+    22,
+    0.8
+   ],
+   "desc": "Bolts of raw aether. Fast, and it can climb walls."
+  },
+  "lash": {
+   "name": "Lightning Lash",
+   "kind": "beam",
+   "dmg": 7,
+   "rate": 0.06,
+   "range": 26,
+   "ammo": [
+    100,
+    100,
+    200
+   ],
+   "color": "#b3ccff",
+   "bot": [
+    3,
+    24,
+    0.85
+   ],
+   "desc": "A whip of chained lightning. Keep it on them."
+  },
+  "fireball": {
+   "name": "Fireball",
+   "kind": "projectile",
+   "dmg": 100,
+   "splash": 100,
+   "radius": 3.6,
+   "speed": 28,
+   "rate": 0.8,
+   "knock": 11,
+   "ammo": [
+    10,
+    10,
+    50
+   ],
+   "color": "#ff8026",
+   "bot": [
+    5,
+    45,
+    1
+   ],
+   "desc": "The classic. Aim at their feet; jump on your own blasts."
+  },
+  "disintegrate": {
+   "name": "Disintegrate",
+   "kind": "rail",
+   "dmg": 90,
+   "head": 150,
+   "rate": 1.5,
+   "range": 300,
+   "ammo": [
+    10,
+    10,
+    25
+   ],
+   "color": "#d959ff",
+   "bot": [
+    12,
+    300,
+    0.95
+   ],
+   "desc": "A beam that unmakes. Right mouse to zoom; headshots kill."
+  }
+ },
+ "WEAPON_ORDER": [
+  "blade",
+  "repeater",
+  "thunder",
+  "pulse",
+  "lash",
+  "fireball",
+  "disintegrate"
+ ],
+ "START_WEAPONS": [
+  "blade",
+  "repeater"
+ ],
+ "ITEMS": {
+  "salve": {
+   "name": "Healing Salve",
+   "health": 25,
+   "cap": 100,
+   "respawn": 30,
+   "color": "#66ff80"
+  },
+  "elixir": {
+   "name": "Elixir of Life",
+   "health": 100,
+   "cap": 200,
+   "respawn": 35,
+   "color": "#4d99ff"
+  },
+  "shard": {
+   "name": "Aegis Shard",
+   "armor": 5,
+   "cap": 200,
+   "respawn": 25,
+   "color": "#e6f299"
+  },
+  "plate": {
+   "name": "Ward Plate",
+   "armor": 50,
+   "cap": 200,
+   "respawn": 25,
+   "color": "#f2cc4d"
+  },
+  "aegis": {
+   "name": "Aegis of the Gods",
+   "armor": 100,
+   "cap": 200,
+   "respawn": 35,
+   "color": "#ff8033"
+  },
+  "overload": {
+   "name": "Overload",
+   "power": "overload",
+   "time": 30,
+   "respawn": 90,
+   "color": "#d94dff"
+  },
+  "haste": {
+   "name": "Haste",
+   "power": "haste",
+   "time": 30,
+   "respawn": 90,
+   "color": "#ff4d40"
+  }
+ },
+ "OVERLOAD_MULT": 3,
+ "HASTE_MULT": 1.35,
+ "WEAPON_RESPAWN": 8,
+ "FFA": "ffa",
+ "TDM": "tdm",
+ "CTF": "ctf",
+ "MODES": {
+  "ffa": {
+   "name": "Free-for-all",
+   "short": "FFA",
+   "teams": false,
+   "limit": 20,
+   "limits": [
+    10,
+    15,
+    20,
+    30,
+    50
+   ],
+   "minutes": 10,
+   "desc": "Everyone against everyone. The first planeswalker to the frag limit wins."
+  },
+  "tdm": {
+   "name": "Team Deathmatch",
+   "short": "TDM",
+   "teams": true,
+   "limit": 40,
+   "limits": [
+    20,
+    30,
+    40,
+    60,
+    100
+   ],
+   "minutes": 12,
+   "desc": "Red against Blue. Every frag counts for your team."
+  },
+  "ctf": {
+   "name": "Capture the Flag",
+   "short": "CTF",
+   "teams": true,
+   "limit": 3,
+   "limits": [
+    1,
+    3,
+    5,
+    8,
+    10
+   ],
+   "minutes": 15,
+   "desc": "Steal the enemy banner and bring it to your own while yours is safe at home."
+  }
+ },
+ "MODE_ORDER": [
+  "ffa",
+  "tdm",
+  "ctf"
+ ],
+ "MINUTES": [
+  5,
+  10,
+  15,
+  20,
+  30
+ ],
+ "SKILLS": [
+  {
+   "name": "Common",
+   "aim": 0.11,
+   "react": 0.75,
+   "turn": 3.5,
+   "dodge": 0.3,
+   "lead": 0.4
+  },
+  {
+   "name": "Uncommon",
+   "aim": 0.065,
+   "react": 0.5,
+   "turn": 5.5,
+   "dodge": 0.55,
+   "lead": 0.7
+  },
+  {
+   "name": "Rare",
+   "aim": 0.04,
+   "react": 0.32,
+   "turn": 8,
+   "dodge": 0.8,
+   "lead": 0.9
+  },
+  {
+   "name": "Mythic",
+   "aim": 0.022,
+   "react": 0.2,
+   "turn": 12,
+   "dodge": 1,
+   "lead": 1
+  }
+ ],
+ "MAPS": [
+  {
+   "id": "foundry",
+   "name": "Ghirapur Foundry",
+   "plane": "Kaladesh",
+   "modes": [
+    "ffa",
+    "tdm"
+   ],
+   "size": 8,
+   "desc": "A brass inventors' foundry: a raised hub, four balconies and a ring of catwalks.",
+   "theme": {
+    "sky_top": "#2e66c7",
+    "sky_horizon": "#f2c78c",
+    "sky_ground": "#59402e",
+    "sun": "#ffe6bf",
+    "sun_energy": 1,
+    "sun_elev": 52,
+    "sun_az": 35,
+    "ambient": "#807570",
+    "ambient_energy": 0.7,
+    "fog": "#bf9e80",
+    "fog_density": 0.003
+   },
+   "views": [
+    [
+     [
+      0,
+      22,
+      38
+     ],
+     [
+      0,
+      2,
+      0
+     ]
+    ],
+    [
+     [
+      -28,
+      9,
+      28
+     ],
+     [
+      10,
+      3,
+      -10
+     ]
+    ],
+    [
+     [
+      26,
+      7.5,
+      -26
+     ],
+     [
+      -5,
+      2,
+      10
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "plaza",
+   "name": "Tenth District Plaza",
+   "plane": "Ravnica",
+   "modes": [
+    "ffa",
+    "tdm"
+   ],
+   "size": 10,
+   "desc": "A guild city square at dusk: a fountain, four rooftops, two bridges and narrow streets.",
+   "theme": {
+    "sky_top": "#291f4d",
+    "sky_horizon": "#d98073",
+    "sky_ground": "#261f26",
+    "sun": "#ffb38c",
+    "sun_energy": 0.8,
+    "sun_elev": 18,
+    "sun_az": 120,
+    "ambient": "#6b6180",
+    "ambient_energy": 0.8,
+    "fog": "#735973",
+    "fog_density": 0.006,
+    "stars": 0.3
+   },
+   "views": [
+    [
+     [
+      0,
+      26,
+      44
+     ],
+     [
+      0,
+      2,
+      0
+     ]
+    ],
+    [
+     [
+      -30,
+      10,
+      30
+     ],
+     [
+      10,
+      4,
+      -10
+     ]
+    ],
+    [
+     [
+      14,
+      9,
+      -24
+     ],
+     [
+      -10,
+      3,
+      10
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "cathedral",
+   "name": "Thraben Cathedral",
+   "plane": "Innistrad",
+   "modes": [
+    "ffa",
+    "tdm"
+   ],
+   "size": 9,
+   "desc": "A roofless cathedral under the moon: the nave, galleries, a choir loft and the crypt below.",
+   "theme": {
+    "sky_top": "#080a1a",
+    "sky_horizon": "#2e3352",
+    "sky_ground": "#0d0d12",
+    "sun": "#99b3ff",
+    "sun_energy": 0.45,
+    "sun_elev": 50,
+    "sun_az": -30,
+    "ambient": "#4d5273",
+    "ambient_energy": 0.9,
+    "fog": "#1f2133",
+    "fog_density": 0.012,
+    "stars": 1,
+    "sun_disc": 0,
+    "moon": "#f2f2d9",
+    "moon_dir": [
+     0.2,
+     0.5,
+     -1
+    ]
+   },
+   "views": [
+    [
+     [
+      0,
+      12,
+      40
+     ],
+     [
+      0,
+      1,
+      -20
+     ]
+    ],
+    [
+     [
+      -11,
+      6.5,
+      30
+     ],
+     [
+      5,
+      1,
+      -10
+     ]
+    ],
+    [
+     [
+      0,
+      -2.2,
+      41
+     ],
+     [
+      0,
+      -3.5,
+      18
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "skyruins",
+   "name": "Skyclash Ruins",
+   "plane": "Zendikar",
+   "modes": [
+    "ffa",
+    "tdm"
+   ],
+   "size": 8,
+   "desc": "Floating islands among the hedrons. Bridges, jump pads and a long fall.",
+   "theme": {
+    "sky_top": "#3373d9",
+    "sky_horizon": "#bfd9f2",
+    "sky_ground": "#668099",
+    "sun": "#fff2d9",
+    "sun_energy": 1.1,
+    "sun_elev": 40,
+    "sun_az": 60,
+    "ambient": "#808ca6",
+    "ambient_energy": 0.8,
+    "fog": "#b3cce6",
+    "fog_density": 0.006
+   },
+   "views": [
+    [
+     [
+      0,
+      30,
+      50
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      -30,
+      12,
+      10
+     ],
+     [
+      10,
+      0,
+      -10
+     ]
+    ],
+    [
+     [
+      30,
+      4,
+      14
+     ],
+     [
+      0,
+      2,
+      -10
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "furnace",
+   "name": "Furnace Core",
+   "plane": "New Phyrexia",
+   "modes": [
+    "ffa",
+    "tdm"
+   ],
+   "size": 8,
+   "desc": "Oil and porcelain round a burning pit: one bridge across, a ring above and four towers.",
+   "theme": {
+    "sky_top": "#141a0f",
+    "sky_horizon": "#736640",
+    "sky_ground": "#1a140f",
+    "sun": "#e6d9a6",
+    "sun_energy": 0.6,
+    "sun_elev": 60,
+    "sun_az": 10,
+    "ambient": "#615c54",
+    "ambient_energy": 0.8,
+    "fog": "#4d472e",
+    "fog_density": 0.01,
+    "sun_disc": 0.3
+   },
+   "views": [
+    [
+     [
+      0,
+      24,
+      40
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      -28,
+      7,
+      28
+     ],
+     [
+      5,
+      2,
+      -5
+     ]
+    ],
+    [
+     [
+      24,
+      12,
+      -24
+     ],
+     [
+      -10,
+      0,
+      10
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "nyx",
+   "name": "Nyx Spires",
+   "plane": "Theros",
+   "modes": [
+    "ctf"
+   ],
+   "size": 10,
+   "desc": "Two marble towers on a strip of night sky. Snipe from the top, run the long field.",
+   "theme": {
+    "sky_top": "#0a081f",
+    "sky_horizon": "#4d3380",
+    "sky_ground": "#05050f",
+    "sun": "#bfbfff",
+    "sun_energy": 0.7,
+    "sun_elev": 45,
+    "sun_az": 70,
+    "ambient": "#615c8c",
+    "ambient_energy": 0.9,
+    "fog": "#261a4d",
+    "fog_density": 0.004,
+    "stars": 1.4,
+    "sun_disc": 0,
+    "aurora": [
+     0.600000023841858,
+     0.400000005960464,
+     1,
+     0.800000011920929
+    ]
+   },
+   "views": [
+    [
+     [
+      30,
+      24,
+      0
+     ],
+     [
+      0,
+      0,
+      -20
+     ]
+    ],
+    [
+     [
+      0,
+      14,
+      -30
+     ],
+     [
+      0,
+      5,
+      -55
+     ]
+    ],
+    [
+     [
+      -10,
+      4,
+      10
+     ],
+     [
+      0,
+      6,
+      -50
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "keeps",
+   "name": "Benalish Keeps",
+   "plane": "Dominaria",
+   "modes": [
+    "ctf"
+   ],
+   "size": 10,
+   "desc": "Two castles across a river valley. Gates, side doors, wall walks and a ruined watchtower.",
+   "theme": {
+    "sky_top": "#3873d9",
+    "sky_horizon": "#ccd9e6",
+    "sky_ground": "#59664d",
+    "sun": "#fff2d9",
+    "sun_energy": 1.1,
+    "sun_elev": 45,
+    "sun_az": -40,
+    "ambient": "#808c99",
+    "ambient_energy": 0.75,
+    "fog": "#bfd1e6",
+    "fog_density": 0.004
+   },
+   "views": [
+    [
+     [
+      28,
+      20,
+      10
+     ],
+     [
+      0,
+      0,
+      -30
+     ]
+    ],
+    [
+     [
+      0,
+      9,
+      -24
+     ],
+     [
+      0,
+      3,
+      -55
+     ]
+    ],
+    [
+     [
+      -26,
+      6,
+      6
+     ],
+     [
+      10,
+      0,
+      -20
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "temples",
+   "name": "Orazca Temples",
+   "plane": "Ixalan",
+   "modes": [
+    "ctf"
+   ],
+   "size": 10,
+   "desc": "Step pyramids in the jungle; the flags sit in the shrines on top. A sunken plaza between.",
+   "theme": {
+    "sky_top": "#4073b3",
+    "sky_horizon": "#ffbf80",
+    "sky_ground": "#4d5933",
+    "sun": "#ffd999",
+    "sun_energy": 1.1,
+    "sun_elev": 30,
+    "sun_az": 100,
+    "ambient": "#80856b",
+    "ambient_energy": 0.75,
+    "fog": "#b3a680",
+    "fog_density": 0.006
+   },
+   "views": [
+    [
+     [
+      30,
+      18,
+      10
+     ],
+     [
+      0,
+      0,
+      -25
+     ]
+    ],
+    [
+     [
+      0,
+      10,
+      -24
+     ],
+     [
+      0,
+      9,
+      -46
+     ]
+    ],
+    [
+     [
+      -12,
+      2,
+      6
+     ],
+     [
+      5,
+      -2,
+      -10
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "neon",
+   "name": "Neon Spires",
+   "plane": "Kamigawa",
+   "modes": [
+    "ctf"
+   ],
+   "size": 10,
+   "desc": "Two neon towers in a night street, sky walks along both sides and portals to the middle.",
+   "theme": {
+    "sky_top": "#0a081a",
+    "sky_horizon": "#732666",
+    "sky_ground": "#0d080f",
+    "sun": "#b3bfff",
+    "sun_energy": 0.5,
+    "sun_elev": 55,
+    "sun_az": 30,
+    "ambient": "#66618c",
+    "ambient_energy": 0.95,
+    "fog": "#401440",
+    "fog_density": 0.01,
+    "stars": 0.4,
+    "sun_disc": 0
+   },
+   "views": [
+    [
+     [
+      0,
+      16,
+      20
+     ],
+     [
+      0,
+      3,
+      -30
+     ]
+    ],
+    [
+     [
+      16,
+      8,
+      -10
+     ],
+     [
+      0,
+      3,
+      -50
+     ]
+    ],
+    [
+     [
+      -10,
+      3,
+      -36
+     ],
+     [
+      5,
+      5,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "necropolis",
+   "name": "Necropolis Trench",
+   "plane": "Amonkhet",
+   "modes": [
+    "ctf"
+   ],
+   "size": 10,
+   "desc": "Two tombs in the desert, a trench between them and obelisks to hide behind.",
+   "theme": {
+    "sky_top": "#4d73bf",
+    "sky_horizon": "#ffcc80",
+    "sky_ground": "#806647",
+    "sun": "#ffe0a6",
+    "sun_energy": 1.25,
+    "sun_elev": 58,
+    "sun_az": 160,
+    "ambient": "#8c806b",
+    "ambient_energy": 0.7,
+    "fog": "#f2cc99",
+    "fog_density": 0.005
+   },
+   "views": [
+    [
+     [
+      26,
+      18,
+      12
+     ],
+     [
+      0,
+      0,
+      -25
+     ]
+    ],
+    [
+     [
+      0,
+      10,
+      -30
+     ],
+     [
+      0,
+      4,
+      -55
+     ]
+    ],
+    [
+     [
+      0,
+      -1.5,
+      12
+     ],
+     [
+      0,
+      -2,
+      -20
+     ]
+    ]
+   ]
+  }
+ ]
+}
