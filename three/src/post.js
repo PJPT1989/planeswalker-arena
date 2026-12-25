@@ -7,7 +7,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 
 const Final = {
-  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uAspect: { value: 1.78 }, uFade: { value: 1 }, uExp: { value: 1 }, uSat: { value: 1.06 }, uHurt: { value: 0 }, uDead: { value: 0 }, uTint: { value: new THREE.Vector4() }, uPx: { value: new THREE.Vector2(1, 1) }, uSharp: { value: .25 } },
+  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uAspect: { value: 1.78 }, uFade: { value: 1 }, uExp: { value: 1 }, uSat: { value: 1.06 }, uHurt: { value: 0 }, uDead: { value: 0 }, uTint: { value: new THREE.Vector4(0, 0, 0, 0) }, uPx: { value: new THREE.Vector2(1, 1) }, uSharp: { value: .25 } },
   vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }',
   fragmentShader: /* glsl */`
     varying vec2 vUv; uniform sampler2D tDiffuse; uniform float uTime, uAspect, uFade, uExp, uSat, uHurt, uDead, uSharp; uniform vec4 uTint; uniform vec2 uPx;
@@ -21,7 +21,7 @@ const Final = {
       if (uSharp > 0.) col = clamp(col + (col * 4. - tone(vUv + vec2(uPx.x, 0.)) - tone(vUv - vec2(uPx.x, 0.)) - tone(vUv + vec2(0., uPx.y)) - tone(vUv - vec2(0., uPx.y))) * uSharp * .25, 0., 1.);
       float l = dot(col, vec3(.2126, .7152, .0722)), e = length(q);
       col = mix(vec3(l), col, uSat * (1. - uDead * .8));
-      col *= 1. - .26 * pow(e / 1.02, 2.8);
+      col *= 1. - .15 * pow(e / 1.02, 2.8);
       col = mix(col, uTint.rgb * (l + .15), uTint.a * smoothstep(.35, 1.05, e));
       col = mix(col, vec3(.45, .015, .01) * (.35 + l), clamp(uHurt, 0., 1.) * smoothstep(.25, 1., e));
       col = mix(col * 12.92, 1.055 * pow(max(col, 0.), vec3(1. / 2.4)) - .055, step(.0031308, col));

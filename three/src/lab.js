@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { buildArena, reflect } from './arena.js';
 import { shared } from './light.js';
+import { Actor, loadActor, loadDetail } from './actors.js';
 import { Post } from './post.js';
 import D from './data.js';
 
@@ -24,6 +25,15 @@ window.lab = {
     reflect(renderer, scene, A.look.eye);
     renderer.info.autoReset = false;
     return A.head.points;
+  },
+  async actors(names, at, gap = 1) {
+    if (!lab.detail) lab.detail = await loadDetail().then(() => true);
+    lab.cast?.forEach(a => scene.remove(a));
+    lab.cast = [];
+    for (const [i, n] of names.entries()) {
+      const a = new Actor(await loadActor(n));
+      a.position.set(at[0] + (i - (names.length - 1) / 2) * gap, at[1], at[2]); scene.add(a); lab.cast.push(a);
+    }
   },
   shot(p, t, fov = 75) {
     cam.fov = fov; cam.updateProjectionMatrix(); cam.position.set(...p); cam.lookAt(...t); shared.uTime.value = 3;

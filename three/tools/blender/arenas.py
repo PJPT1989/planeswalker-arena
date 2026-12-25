@@ -602,12 +602,14 @@ def skyruins(m):
     r = random.Random(4)
     isles = [((0, -4, 0), 13, 13, 13), ((24, -1, -24), 3.5, 3.5, 5), ((-24, -1, 24), 3.5, 3.5, 5)] + [((s * 0, 0, s * -34), 8, 7, 9) for s in S2] + [((s * 34, -7, 0), 7, 8, 9) for s in S2]
     for (x, y, z), hx, hz, deep in isles:                 # torn rock hanging below each island
+        top = y + {13: 4, 3.5: 2, 8: 4, 7: 4}[hx]
         for k in range(int(5 + hx * 1.6)):
             a, d = r.random() * 360, math.sqrt(r.random()) * .74
             q = hx * r.uniform(.28, .5) * (1.15 - d * .5)
-            m.rock((x + hx * d * cos(a), y - q * .35, z + hz * d * sin(a)), q, "rock", .5, 2, (1, r.uniform(.9, 1.7) * (1.25 - d * .7), 1))
-        m.rock((x, y - deep * .4, z), hx * .62, "rock", .5, 3, (1, deep / hx * 1.05, 1))
-        top = y + {13: 4, 3.5: 2, 8: 4, 7: 4}[hx]
+            k = r.uniform(.9, 1.7) * (1.25 - d * .7)
+            m.rock((x + hx * d * cos(a), min(y - q * .35, top - .4 - q * k), z + hz * d * sin(a)), q, "rock", .5, 2, (1, k, 1))
+        k = deep / hx * 1.05
+        m.rock((x, min(y - deep * .4, top - .4 - hx * .62 * k), z), hx * .62, "rock", .5, 3, (1, k, 1))
         n = int(4 * (hx + hz) / 1.3)                       # a crumbled brim round the edge
         for k in range(n):
             t = k / n * 4
