@@ -46,3 +46,6 @@ hidden shop page, and the live game is replaced only when Petr says so.
 - About 90 sounds, an ambience per arena and two pieces of music, cut and mixed from Petr's folder
   of recordings.
 - New title, menus, planeswalker picker and match display.
+
+**Live:** Petr tried it on the hidden page and said "put it live" (2026-12-25); it replaced the Godot
+version on the shop.
